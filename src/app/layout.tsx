@@ -13,6 +13,11 @@ import '@/styles/globals.scss';
 
 export const metadata: Metadata = {
   title: i18n.t('app.name'),
+  appleWebApp: {
+    capable: true,
+    title: i18n.t('app.name'),
+    statusBarStyle: 'default',
+  },
 };
 
 export const viewport: Viewport = {

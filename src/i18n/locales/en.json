@@ -1276,7 +1276,8 @@
     "noPrinting": "This phone can't print.",
     "characterNotExported": "The character could not be exported.",
     "characterNotImported": "The character could not be imported.",
-    "diceNotShown": "The dice could not be shown."
+    "diceNotShown": "The dice could not be shown.",
+    "offlineNotReady": "Offline use could not be set up."
   },
   "actions": {
     "add": "Add",

@@ -317,3 +317,11 @@ Lessons that must always be loaded are promoted to `CLAUDE.md`, with the promoti
   cantrip table) the same way. A pass that only rewrites the files a plan lists misses stubs in untouched tests,
   and book names with their mechanics or tables survive a text check, so each review round needs its own full scan.
   Most remaining hits are stock 5e wording ("finishes a short or long rest") or SRD slugs read as text.
+- **2026-12-22: A publish gate must check what the push sends, not only the tree it just wrote.** A script that scans
+  files before committing a public snapshot still leaks through git metadata: a branch name in the default commit
+  message, a commit-msg hook or signing that changes the commit after the scan, and earlier unpushed commits left
+  behind by a stopped run, all of which the next push carries. Scan the message, re-read the written commit
+  (`git log -1 --format=%B`, no `gpgsig` header), and check every commit in `<branch> --not --remotes=origin` before
+  writing anything. To keep pushes fast-forward, refuse a target that exists only as `origin/<branch>`, has diverged
+  from it (`git merge-base --is-ancestor`), or has no commit while the remote has one. List branches with
+  `%(refname:lstrip=2)`: `%(refname:short)` gives `heads/main` when a tag `main` exists.

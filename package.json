@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "build": "next build && node scripts/fix-export-segment-paths.ts",
+    "build:web": "pnpm build && node scripts/build-sw.ts",
     "test": "vitest run",
     "tauri": "tauri"
   },

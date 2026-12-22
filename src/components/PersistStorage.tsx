@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useReportError } from '@/errors/useReportError';
 import { requestPersistentStorage } from '@/platform/storage/persist';
+import { registerServiceWorker } from '@/platform/webApp/serviceWorker';
 
 export function PersistStorage() {
   const report = useReportError();
@@ -13,6 +14,11 @@ export function PersistStorage() {
     requestPersistentStorage().catch((error: unknown) => {
       if (active) {
         report(error);
+      }
+    });
+    registerServiceWorker().catch((error: unknown) => {
+      if (active) {
+        report(error, 'errors.offlineNotReady');
       }
     });
     return () => {
