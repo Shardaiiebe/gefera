@@ -1,5 +1,8 @@
 {
+  "framework": null,
   "buildCommand": "pnpm build:web",
+  "outputDirectory": "out",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/sw.js",
