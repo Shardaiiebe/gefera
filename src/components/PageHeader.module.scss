@@ -1,0 +1,70 @@
+@use '../styles/breakpoints';
+@use '../styles/layout';
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.steady {
+  position: relative;
+  flex-wrap: nowrap;
+
+  .heading {
+    position: static;
+
+    @include breakpoints.wide {
+      position: relative;
+    }
+  }
+
+  .title,
+  .subtitle {
+    overflow-wrap: break-word;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    min-inline-size: calc(2 * var(--touch-target) + var(--space-2));
+  }
+}
+
+.up {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  border-radius: var(--radius-button);
+  color: var(--color-text);
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: calc(-1 * var(--mark-stroke));
+  }
+}
+
+.heading {
+  position: relative;
+  flex: 1 1 var(--row-name-min-width);
+  min-inline-size: 0;
+}
+
+.title {
+  @include layout.page-title;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}

@@ -1,0 +1,25 @@
+@use '../styles/controls';
+@use '../styles/layout';
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  flex-basis: 100%;
+  min-inline-size: 0;
+}
+
+.text {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.reset {
+  @include controls.button-secondary;
+}

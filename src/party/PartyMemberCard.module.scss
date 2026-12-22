@@ -1,0 +1,36 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.card {
+  @include list.row-tappable;
+}
+
+.initial {
+  @include list.row-initial;
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.link {
+  @include list.row-link;
+}
+
+.summary,
+.conditions,
+.stats {
+  flex-basis: 100%;
+}
+
+.stats {
+  position: relative;
+  z-index: 1;
+}
+
+.summary {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

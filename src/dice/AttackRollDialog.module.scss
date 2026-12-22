@@ -1,0 +1,6 @@
+@use '../styles/layout';
+
+.criticalHit {
+  @include layout.accent-tag;
+  margin: var(--space-2) 0 0;
+}

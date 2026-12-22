@@ -1,0 +1,12 @@
+@use '../styles/layout';
+
+.hint {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}

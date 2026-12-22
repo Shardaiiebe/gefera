@@ -1,0 +1,81 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.main {
+  @include layout.screen;
+}
+
+.action {
+  @include controls.icon-button;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.bringBack {
+  @include controls.button-primary;
+}
+
+.empty {
+  @include layout.status;
+}
+
+.conditions {
+  @include sheet.group;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.conditionsButton {
+  @include controls.button-secondary;
+}
+
+.attacks {
+  @include list.list;
+}
+
+.attack {
+  @include list.row;
+}
+
+.attackName {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.attackRoll {
+  @include controls.button-secondary;
+  margin-inline-start: auto;
+}
+
+.details {
+  @include layout.status;
+  flex-basis: 100%;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.about {
+  @include sheet.group;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.done {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}

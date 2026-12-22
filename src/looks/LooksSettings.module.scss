@@ -1,0 +1,99 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  @include layout.section-title;
+  margin-block-end: var(--space-4);
+  padding: 0;
+}
+
+.options {
+  @include list.list;
+}
+
+.option {
+  @include list.row-tappable;
+  cursor: pointer;
+}
+
+.radio {
+  flex-shrink: 0;
+  inline-size: var(--icon-size-small);
+  block-size: var(--icon-size-small);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}
+
+.name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.sample {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+.swatches {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.dot {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-round);
+}
+
+.page {
+  background: var(--color-surface);
+}
+
+.accent {
+  background: var(--color-accent);
+}
+
+.text {
+  background: var(--color-text);
+}
+
+.fontSample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.fontHeading {
+  @include layout.heading;
+  font-size: calc(var(--font-size-lg) * var(--font-heading-scale));
+}
+
+.buttonSample {
+  @include controls.button-primary;
+  display: inline-flex;
+  align-items: center;
+  cursor: inherit;
+}

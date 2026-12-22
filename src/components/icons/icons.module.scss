@@ -1,0 +1,40 @@
+@mixin size($size) {
+  flex-shrink: 0;
+  inline-size: $size;
+  block-size: $size;
+}
+
+.icon {
+  @include size(var(--icon-size));
+}
+
+.badge {
+  @include size(var(--badge-size));
+}
+
+.textBadge {
+  @include size(var(--badge-size));
+  color: var(--color-text-muted);
+}
+
+.badgeText {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+
+.badgeFrame {
+  fill: color-mix(in srgb, currentColor var(--badge-fill-share), var(--color-surface));
+  stroke: color-mix(in srgb, currentColor var(--badge-stroke-share), transparent);
+}
+
+.inline {
+  @include size(var(--icon-size-small));
+}
+
+.lantern {
+  @include size(var(--title-bar-icon-size));
+}
+
+.glyph {
+  @include size(var(--title-bar-glyph-size));
+}

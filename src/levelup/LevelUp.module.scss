@@ -1,0 +1,143 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.secondary {
+  @include controls.button-secondary;
+}
+
+.main {
+  @include controls.button-primary;
+}
+
+.button {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}
+
+.group {
+  @include sheet.group;
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.muted {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.picked {
+  @include layout.heading-font;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.numberInput {
+  @include controls.text-input;
+  inline-size: var(--number-input-width);
+}
+
+.refusal {
+  @include controls.field-error;
+  margin: var(--space-3) 0 0;
+
+  &:empty {
+    margin: 0;
+  }
+}
+
+.fieldError {
+  @include controls.field-error;
+  margin: 0;
+}
+
+.tag {
+  @include layout.tag;
+  align-self: flex-start;
+}
+
+.now {
+  @include layout.heading-font;
+  margin: 0;
+}
+
+.rows {
+  @include list.list;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.xp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.available {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.subheading {
+  @include sheet.subheading;
+}
+
+.due {
+  @include controls.button-primary;
+  align-self: flex-start;
+}

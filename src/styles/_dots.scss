@@ -1,0 +1,27 @@
+// A slot or use: filled while left, outlined once spent (spell slots, resources).
+@mixin dot {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--slot-dot-size);
+  block-size: var(--slot-dot-size);
+  border: var(--mark-stroke) solid var(--color-accent);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: CanvasText;
+  }
+}
+
+@mixin spent {
+  @include dot;
+  border-color: var(--color-input-border);
+  background: none;
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}

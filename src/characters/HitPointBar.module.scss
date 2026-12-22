@@ -1,0 +1,31 @@
+.track {
+  flex-basis: 100%;
+  display: flex;
+  block-size: var(--hp-bar-height);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--hp-bar-height);
+  background: color-mix(in srgb, var(--color-text) var(--hp-bar-track-share), var(--color-surface));
+}
+
+.current {
+  background: var(--color-hp);
+}
+
+.temporary {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-temp-hp) 0 var(--space-1),
+    color-mix(in srgb, var(--color-temp-hp) var(--hp-bar-stripe-share), var(--color-surface)) var(--space-1) var(--space-2)
+  );
+}
+
+@media (forced-colors: active) {
+  .current {
+    background: CanvasText;
+  }
+
+  .temporary {
+    background: GrayText;
+  }
+}

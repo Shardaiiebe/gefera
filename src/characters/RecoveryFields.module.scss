@@ -1,0 +1,5 @@
+@use './sheet';
+
+.check {
+  @include sheet.check;
+}

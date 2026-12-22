@@ -1,0 +1,38 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+}
+
+.body {
+  margin-block-start: var(--space-3);
+}
+
+.status {
+  @include layout.status;
+  margin: 0;
+}
+
+.refusal {
+  @include controls.field-error;
+  margin: var(--space-3) 0 0;
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.cancel {
+  @include controls.button-secondary;
+}
+
+.switch {
+  @include sheet.check;
+}

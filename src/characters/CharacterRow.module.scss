@@ -1,0 +1,40 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.row {
+  @include list.row-tappable;
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.link {
+  @include list.row-link;
+}
+
+.actions {
+  @include list.row-actions;
+}
+
+.initial {
+  @include list.row-initial;
+}
+
+.archived {
+  .initial {
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .link {
+    color: var(--color-text-muted);
+  }
+}
+
+.tag {
+  @include layout.tag;
+  margin-inline-start: auto;
+}

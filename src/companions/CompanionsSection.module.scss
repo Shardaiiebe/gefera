@@ -1,0 +1,43 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.list {
+  @include list.list;
+}
+
+.status {
+  @include layout.visually-hidden;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.addButton {
+  @include controls.button-secondary;
+}
+
+.limit {
+  @include layout.status;
+  margin: 0;
+}

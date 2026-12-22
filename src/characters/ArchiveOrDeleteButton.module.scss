@@ -1,0 +1,9 @@
+@use '../styles/controls';
+
+.text {
+  @include controls.button-secondary;
+}
+
+.icon {
+  @include controls.icon-button;
+}

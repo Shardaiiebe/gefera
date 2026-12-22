@@ -1,0 +1,64 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use './sheet';
+
+.fields {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.locked input:not(.amount input) {
+  @include layout.heading-numbers;
+}
+
+.amount {
+  flex-basis: 100%;
+}
+
+.form {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.missing {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.end {
+  @include controls.button-secondary;
+}
+
+.status {
+  @include layout.visually-hidden;
+}
+
+.reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+
+  &:has(.dismiss) {
+    margin-block-start: var(--space-2);
+  }
+}
+
+.reminderText {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+
+  // Stays in the page while empty, so the live region announces the reminder when it arrives.
+  &:empty {
+    position: absolute;
+  }
+}
+
+.dismiss {
+  @include controls.button-secondary;
+}

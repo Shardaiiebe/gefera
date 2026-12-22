@@ -1,0 +1,7 @@
+@use '../styles/layout';
+
+.hint {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}

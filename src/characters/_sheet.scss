@@ -1,0 +1,81 @@
+@mixin group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+@mixin group-legend {
+  padding-inline: var(--space-1);
+  font-weight: var(--font-weight-bold);
+}
+
+@mixin stat {
+  margin: 0;
+
+  dt {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    min-block-size: var(--touch-target);
+    display: flex;
+    align-items: center;
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+@mixin subheading {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+@mixin check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+
+  input {
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    accent-color: var(--color-accent);
+  }
+}
+
+// A resource or action row's top line: the name top left and its controls in the top right corner. The controls wrap
+// before the name gets narrower than a short word or two.
+@mixin control-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+}
+
+@mixin control-line-name($controls) {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-inline-size: var(--item-name-min-width);
+  overflow-wrap: anywhere;
+
+  // Next to controls the name is as tall as a button, so it lines up with their first row.
+  :has(> #{$controls}) > & {
+    min-block-size: var(--touch-target);
+  }
+}
+
+@mixin control-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

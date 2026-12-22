@@ -1,0 +1,37 @@
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+  margin: 0;
+}
+
+.intro {
+  @include layout.status;
+  margin: 0;
+}
+
+.card {
+  @include sheet.group;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio {
+  @include sheet.check;
+}
+
+.hint {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}

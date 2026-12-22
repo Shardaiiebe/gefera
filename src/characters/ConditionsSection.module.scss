@@ -1,0 +1,26 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use './sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.ended {
+  @include layout.status;
+  margin: 0;
+
+  // Out of the flow but still in the page, so filling it is announced.
+  &:empty {
+    position: absolute;
+  }
+}
+
+.button {
+  @include controls.button-secondary;
+}

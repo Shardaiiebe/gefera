@@ -1,0 +1,76 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+  margin: 0;
+}
+
+.button {
+  @include controls.button-secondary;
+}
+
+.status {
+  @include layout.status;
+  margin: 0;
+
+  &:empty {
+    position: absolute;
+  }
+}
+
+.list {
+  @include list.list;
+}
+
+.card {
+  @include list.row;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading;
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.actions {
+  @include list.row-actions;
+}
+
+.tag {
+  @include layout.tag;
+  margin-inline-start: auto;
+}
+
+.meta {
+  @include layout.status;
+  margin: 0;
+}
+
+.attribution {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

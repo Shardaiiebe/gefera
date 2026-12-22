@@ -1,0 +1,139 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+
+  @include breakpoints.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.list {
+  @include list.list;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.fold {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.foldToggle {
+  font: inherit;
+  @include layout.heading-font;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-tappable);
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+
+  &[aria-expanded='true'] .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.arrow {
+  display: flex;
+  flex-shrink: 0;
+
+  svg {
+    inline-size: var(--icon-size-small);
+    block-size: var(--icon-size-small);
+  }
+}
+
+.row {
+  @include sheet.group;
+}
+
+.line {
+  @include sheet.control-line;
+}
+
+.name {
+  @include sheet.control-line-name('.buttons');
+  @include layout.heading-font;
+}
+
+.left {
+  color: var(--color-text-muted);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.active {
+  color: var(--color-accent);
+}
+
+.buttons {
+  @include sheet.control-line-actions;
+}
+
+.use {
+  @include controls.button-secondary;
+}
+
+.details {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.reason {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  @include layout.visually-hidden;
+}
+
+.refusal {
+  @include controls.field-error;
+  margin: 0;
+}
+
+.note {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

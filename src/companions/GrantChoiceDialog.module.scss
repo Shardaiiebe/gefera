@@ -1,0 +1,56 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../styles/list';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+}
+
+.list {
+  @include list.list;
+  margin-block-start: var(--space-4);
+}
+
+.row {
+  @include list.row-tappable;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.name {
+  @include layout.heading-font;
+  display: flex;
+  max-inline-size: 100%;
+}
+
+.open {
+  @include list.row-link;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.cancel {
+  @include controls.button-secondary;
+}

@@ -1,0 +1,193 @@
+{
+  "format": "gefera-pack",
+  "formatVersion": 2,
+  "id": "example",
+  "name": "Example pack",
+  "version": 1,
+  "edition": "2014",
+  "source": {
+    "name": "Gefera examples",
+    "url": null
+  },
+  "licence": {
+    "name": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+  },
+  "attribution": "Example content written for Gefera.",
+  "notices": [
+    "Made up to try out pack import. Not balanced for play."
+  ],
+  "optionalRules": [
+    {
+      "id": "example:rule:shared-watch",
+      "name": "Shared watch",
+      "text": [
+        {
+          "kind": "paragraph",
+          "lead": null,
+          "text": "During a long rest, two characters who split one watch between them each count the rest as finished, as long as neither keeps watch for more than two hours."
+        }
+      ]
+    }
+  ],
+  "entries": {
+    "classes": [],
+    "subclasses": [],
+    "races": [],
+    "subraces": [],
+    "backgrounds": [],
+    "feats": [],
+    "features": [],
+    "spells": [
+      {
+        "id": "example:spell:lantern-mote",
+        "name": "Lantern Mote",
+        "edition": "2014",
+        "source": { "book": "Gefera examples", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "A small amber spark drifts from your hand and hovers next to you, glowing like a shuttered lantern. It sheds dim light in a 10-foot radius and follows you at your shoulder until the spell ends."
+          },
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As a bonus action, you can send the spark up to 30 feet to a spot you can see, where it stays until you call it back as another bonus action."
+          }
+        ],
+        "level": 0,
+        "school": "evocation",
+        "castingTime": "1 action",
+        "range": "Self",
+        "duration": "1 hour",
+        "components": { "verbal": true, "somatic": false, "material": null },
+        "concentration": false,
+        "ritual": false,
+        "classes": ["bard", "wizard"],
+        "effects": []
+      },
+      {
+        "id": "example:spell:hearthward",
+        "name": "Hearthward",
+        "edition": "2014",
+        "source": { "book": "Gefera examples", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You scatter ash in a ring around a campfire or a hearth, up to 20 feet across. For the duration, a creature you didn't name while casting the spell that crosses the ring makes the fire flare up bright green, which wakes every sleeping creature inside the ring."
+          },
+          {
+            "kind": "list",
+            "items": [
+              "The ring holds as long as the fire keeps burning.",
+              "Creatures already inside the ring when you cast the spell don't set it off."
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "lead": "At Higher Levels.",
+            "text": "When you cast this spell using a spell slot of 2nd level or higher, the ring can be up to 20 feet wider for each slot level above 1st."
+          }
+        ],
+        "level": 1,
+        "school": "abjuration",
+        "castingTime": "10 minutes",
+        "range": "Touch",
+        "duration": "8 hours",
+        "components": { "verbal": true, "somatic": true, "material": "a pinch of ash from a cooking fire" },
+        "concentration": false,
+        "ritual": true,
+        "classes": ["cleric", "druid", "ranger"],
+        "effects": []
+      }
+    ],
+    "items": [
+      {
+        "id": "example:item:waxed-map-case",
+        "name": "Waxed Map Case",
+        "edition": "2014",
+        "source": { "book": "Gefera examples", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "A leather tube sealed with beeswax. It keeps up to ten rolled maps or letters dry, even when dropped in a river."
+          }
+        ],
+        "category": "gear",
+        "weightHundredths": 50,
+        "value": { "amount": 2, "coin": "gp" },
+        "bundle": 1,
+        "isContainer": true,
+        "contentsWeightless": false,
+        "contents": [],
+        "effects": [],
+        "weapon": null,
+        "armor": null
+      },
+      {
+        "id": "example:item:trail-biscuits",
+        "name": "Trail Biscuits (10)",
+        "edition": "2014",
+        "source": { "book": "Gefera examples", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Hard oat biscuits baked twice so they keep for a month. Ten of them make a day of plain food."
+          }
+        ],
+        "category": "gear",
+        "weightHundredths": 200,
+        "value": { "amount": 5, "coin": "sp" },
+        "bundle": 10,
+        "isContainer": false,
+        "contentsWeightless": false,
+        "contents": [],
+        "effects": [],
+        "weapon": null,
+        "armor": null
+      }
+    ],
+    "magicItems": [
+      {
+        "id": "example:magic-item:companions-lantern",
+        "name": "Companion's Lantern",
+        "edition": "2014",
+        "source": { "book": "Gefera examples", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "This brass lantern burns without oil. It has 3 charges and regains all of them daily at dawn."
+          },
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "While holding it, you can use an action to spend 1 charge and name a creature you can see. Until the next dawn, the lantern's flame leans toward that creature whenever it is within 1 mile of you."
+          }
+        ],
+        "kind": "wondrous",
+        "rarity": "uncommon",
+        "attunement": { "required": false, "by": null },
+        "charges": { "max": 3, "recovery": { "on": "dawn", "amount": { "kind": "all" } } },
+        "weightHundredths": 200,
+        "isContainer": false,
+        "contentsWeightless": false,
+        "variantOf": null,
+        "effects": [],
+        "weapon": null,
+        "armor": null
+      }
+    ],
+    "tools": [],
+    "languages": []
+  }
+}

@@ -1,0 +1,30 @@
+@use 'controls';
+@use 'layout';
+
+@mixin dialog {
+  inline-size: calc(100% - 2 * var(--space-4));
+  max-inline-size: var(--dialog-max-width);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  @include controls.inner-rule(var(--color-surface-raised), var(--color-border));
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
+}
+
+@mixin title {
+  @include layout.section-title;
+  overflow-wrap: anywhere;
+}
+
+@mixin actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+}

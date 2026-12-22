@@ -1,0 +1,46 @@
+@use '../styles/layout';
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  @include layout.heading-font;
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.scores {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-size-sm);
+  text-align: center;
+
+  th,
+  td {
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+  }
+}
+
+.score {
+  display: block;
+}
+
+.modifier {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.prose {
+  display: block;
+}

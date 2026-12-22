@@ -1,0 +1,72 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.none,
+.limit {
+  @include layout.status;
+  margin: 0;
+}
+
+.list {
+  @include list.list;
+  gap: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-border);
+
+  &:last-child {
+    border-block-end: none;
+  }
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.count {
+  @include layout.status;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.action,
+.addButton {
+  @include controls.button-secondary;
+}
+
+.status {
+  @include layout.status;
+  margin: 0;
+
+  &:empty {
+    position: absolute;
+  }
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}

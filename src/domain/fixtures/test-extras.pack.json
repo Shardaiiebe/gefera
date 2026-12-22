@@ -1,0 +1,2158 @@
+{
+  "format": "gefera-pack",
+  "formatVersion": 4,
+  "id": "test-extras",
+  "name": "Test extras",
+  "version": 1,
+  "edition": "2014",
+  "source": {
+    "name": "Test extras",
+    "url": null
+  },
+  "licence": {
+    "name": "Test data for Gefera",
+    "url": null
+  },
+  "attribution": "Made-up entries for Gefera's tests, written for them and taken from no book.",
+  "notices": [],
+  "optionalRules": [],
+  "entries": {
+    "classes": [],
+    "subclasses": [
+      {
+        "id": "test-extras:subclass:tide",
+        "name": "Tide",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Clerics of the tide serve the gods of harbours and currents. They read the water and turn its pull on their foes."
+          }
+        ],
+        "rule": null,
+        "class": "cleric",
+        "title": "Tide Domain",
+        "spellcasting": null,
+        "effects": [
+          {
+            "kind": "spells",
+            "ability": "spellcasting",
+            "spells": [
+              { "spell": "entangle", "from": 1, "prepared": "always" },
+              { "spell": "silent-image", "from": 1, "prepared": "always" },
+              { "spell": "blur", "from": 3, "prepared": "always" },
+              { "spell": "darkvision", "from": 3, "prepared": "always" },
+              { "spell": "water-breathing", "from": 5, "prepared": "always" },
+              { "spell": "gaseous-form", "from": 5, "prepared": "always" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "test-extras:subclass:ridgewalker",
+        "name": "Ridgewalker",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Barbarians who walk the ridges take the mark of a mountain spirit and carry its strength into battle."
+          }
+        ],
+        "rule": null,
+        "class": "barbarian",
+        "title": "Path of the Ridgewalker",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:tactician",
+        "name": "Tactician",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Tacticians read a fight like a game board and spend a store of gambit dice on tricks that turn it."
+          }
+        ],
+        "rule": null,
+        "class": "fighter",
+        "title": "Tactician",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:runeguard",
+        "name": "Runeguard",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Runeguards cut wards into their shields and learn a little wizardry to wake them."
+          }
+        ],
+        "rule": null,
+        "class": "fighter",
+        "title": "Runeguard",
+        "spellcasting": { "ability": "int", "factor": "third", "startsAt": 3, "list": "wizard", "cantripsKnown": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "spellsKnown": [0, 0, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12], "prepares": null, "ritual": false, "focus": null, "schools": { "only": ["abjuration", "divination"], "anyAt": [3, 9, 15] } },
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:gloamthief",
+        "name": "Gloamthief",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Gloamthieves steal at dusk and hide their work behind small illusions and tricks."
+          }
+        ],
+        "rule": null,
+        "class": "rogue",
+        "title": "Gloamthief",
+        "spellcasting": { "ability": "int", "factor": "third", "startsAt": 3, "list": "wizard", "cantripsKnown": [0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], "spellsKnown": [0, 0, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10], "prepares": null, "ritual": false, "focus": null, "schools": { "only": ["illusion", "transmutation"], "anyAt": [3, 10, 17] } },
+        "effects": [
+          { "kind": "spells", "ability": "spellcasting", "spells": [{ "spell": "prestidigitation", "from": 3, "prepared": "known" }] }
+        ]
+      },
+      {
+        "id": "test-extras:subclass:mist",
+        "name": "Mist",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Monks of the mist walk unseen through the morning fog of their mountain valleys."
+          }
+        ],
+        "rule": null,
+        "class": "monk",
+        "title": "Way of Mist",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:cinder",
+        "name": "Cinder",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Clerics of the cinder keep the hearth fires of their gods burning through every winter."
+          }
+        ],
+        "rule": null,
+        "class": "cleric",
+        "title": "Cinder Domain",
+        "spellcasting": null,
+        "effects": [
+          { "kind": "spells", "ability": "spellcasting", "spells": [{ "spell": "burning-hands", "from": 1, "prepared": "always" }, { "spell": "fog-cloud", "from": 1, "prepared": "always" }, { "spell": "heat-metal", "from": 3, "prepared": "always" }, { "spell": "darkness", "from": 3, "prepared": "always" }, { "spell": "stinking-cloud", "from": 5, "prepared": "always" }, { "spell": "protection-from-energy", "from": 5, "prepared": "always" }, { "spell": "fire-shield", "from": 7, "prepared": "always" }, { "spell": "blight", "from": 7, "prepared": "always" }, { "spell": "wall-of-stone", "from": 9, "prepared": "always" }, { "spell": "cone-of-cold", "from": 9, "prepared": "always" }] }
+        ]
+      },
+      {
+        "id": "test-extras:subclass:hides",
+        "name": "Hides",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Druids of the circle of hides live among the herds and wear the shapes of beasts to guard them."
+          }
+        ],
+        "rule": null,
+        "class": "druid",
+        "title": "Circle of Hides",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:houndwarden",
+        "name": "Houndwarden",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Houndwardens raise a beast from its first days and hunt beside it ever after."
+          }
+        ],
+        "rule": null,
+        "class": "ranger",
+        "title": "Houndwarden",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:embers",
+        "name": "Embers",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Paladins of the ember oath swear to burn out one wrong at a time, whatever it takes."
+          }
+        ],
+        "rule": null,
+        "class": "paladin",
+        "title": "Oath of Embers",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:wardens",
+        "name": "Wardens",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Paladins of the warden oath stand at the edge of the wild and hold the line against what comes out of it."
+          }
+        ],
+        "rule": null,
+        "class": "paladin",
+        "title": "Oath of Wardens",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:lantern",
+        "name": "Lantern",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Wizards of the lantern study the light that keeps the dark at bay, and the spells that lift curses."
+          }
+        ],
+        "rule": null,
+        "class": "wizard",
+        "title": "School of the Lantern",
+        "spellcasting": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:subclass:gloaming",
+        "name": "Gloaming",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your patron is the hour between day and night, a power of mists and half-seen shapes."
+          }
+        ],
+        "rule": null,
+        "class": "warlock",
+        "title": "The Gloaming",
+        "spellcasting": null,
+        "effects": [
+          { "kind": "spellList", "spells": ["fog-cloud", "silent-image", "blur", "sleet-storm", "phantasmal-killer", "cone-of-cold"] }
+        ]
+      },
+      {
+        "id": "test-extras:subclass:drum",
+        "name": "Drum",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Bards of the drum march at the head of armies and keep the beat of battle."
+          }
+        ],
+        "rule": null,
+        "class": "bard",
+        "title": "College of the Drum",
+        "spellcasting": null,
+        "effects": []
+      }
+    ],
+    "races": [],
+    "subraces": [
+      {
+        "id": "test-extras:subrace:freeborn",
+        "name": "Freeborn",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Freeborn humans owe no clan a debt. They pick their own strengths and learn a trade of their choosing."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "parent": { "type": "race", "slug": "human" },
+        "size": null,
+        "replaces": { "effects": ["abilityBonus"] },
+        "effects": [
+          { "kind": "choose", "id": "ability", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "ability", "from": "any", "bonus": 1, "distinct": true } }
+        ]
+      },
+      {
+        "id": "test-extras:subrace:hollow-elf",
+        "name": "Hollow Elf",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Hollow elves live in the caves under the old forests and rarely see the open sky."
+          }
+        ],
+        "rule": null,
+        "parent": { "type": "race", "slug": "elf" },
+        "size": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "wis", "bonus": 1 }
+        ]
+      }
+    ],
+    "backgrounds": [
+      {
+        "id": "test-extras:background:dockhand",
+        "name": "Dockhand",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [
+          { "label": "Skill Proficiencies", "value": "Athletics, Sleight of Hand" },
+          { "label": "Tool Proficiencies", "value": "Navigator's tools, one gaming set" }
+        ],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You grew up loading and unloading ships, and you know every quay, crane and tavern of the harbour."
+          }
+        ],
+        "rule": null,
+        "startingEquipment": [
+          { "name": "Rope, hempen (50 feet)", "item": "rope-hempen-50-feet", "quantity": 1 },
+          { "name": "Tarred gloves", "item": null, "quantity": 1 },
+          { "name": "Pouch", "item": "pouch", "quantity": 1 }
+        ],
+        "startingCoins": { "cp": 0, "sp": 0, "ep": 0, "gp": 10, "pp": 0 },
+        "effects": [
+          { "kind": "proficiency", "type": "skill", "skill": "athletics" },
+          { "kind": "proficiency", "type": "skill", "skill": "sleight-of-hand" },
+          { "kind": "proficiency", "type": "tool", "tool": "navigators-tools" },
+          { "kind": "choose", "id": "gaming-set", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "tool", "from": { "category": "gaming" } } },
+          { "kind": "feature", "feature": "dockhand-harbour-friends" }
+        ]
+      },
+      {
+        "id": "test-extras:background:wainwright",
+        "name": "Wainwright",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [{ "label": "Skill Proficiencies", "value": "History, Investigation" }, { "label": "Tool Proficiencies", "value": "One type of artisan's tools, carts and wagons" }, { "label": "Languages", "value": "One of your choice" }],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You built and mended carts for a living, and the wheel guild still counts you as one of its own."
+          }
+        ],
+        "rule": null,
+        "startingEquipment": [{ "name": "Light hammer", "item": "light-hammer", "quantity": 1 }, { "name": "Ledger of guild dues", "item": null, "quantity": 1 }, { "name": "Pouch", "item": "pouch", "quantity": 1 }],
+        "startingCoins": { "cp": 0, "sp": 0, "ep": 0, "gp": 12, "pp": 0 },
+        "effects": [
+          { "kind": "proficiency", "type": "skill", "skill": "history" },
+          { "kind": "proficiency", "type": "skill", "skill": "investigation" },
+          { "kind": "choose", "id": "tools", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "tool", "from": { "category": "artisan" } } },
+          { "kind": "choose", "id": "languages", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "language", "from": "any" } },
+          { "kind": "proficiency", "type": "tool", "tool": "Carts and wagons" },
+          { "kind": "feature", "feature": "wainwright-wheel-guild" }
+        ]
+      },
+      {
+        "id": "test-extras:background:lamplighter",
+        "name": "Lamplighter",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [{ "label": "Skill Proficiencies", "value": "Perception, Stealth" }, { "label": "Tool Proficiencies", "value": "Lamps and lanterns" }],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You walked the streets at dusk with a long pole, lighting the lamps and watching who came and went."
+          }
+        ],
+        "rule": null,
+        "startingEquipment": [{ "name": "Quarterstaff", "item": "quarterstaff", "quantity": 1 }, { "name": "Lantern, hooded", "item": "lantern-hooded", "quantity": 1 }, { "name": "Pouch", "item": "pouch", "quantity": 1 }],
+        "startingCoins": { "cp": 0, "sp": 0, "ep": 0, "gp": 8, "pp": 0 },
+        "effects": [
+          { "kind": "proficiency", "type": "skill", "skill": "perception" },
+          { "kind": "proficiency", "type": "skill", "skill": "stealth" },
+          { "kind": "proficiency", "type": "tool", "tool": "Lamps and lanterns" },
+          { "kind": "feature", "feature": "lamplighter-night-rounds" }
+        ]
+      }
+    ],
+    "feats": [
+      {
+        "id": "test-extras:feat:gift-of-the-deep",
+        "name": "Gift of the Deep",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "The deep sea marked you, and a little of its magic stays with you."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:feat:hardy",
+        "name": "Hardy",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Long marches have hardened you. You heal well whenever you rest."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "str", "bonus": 1 },
+          { "kind": "hitDieMinimum" }
+        ]
+      },
+      {
+        "id": "test-extras:feat:deep-reserves",
+        "name": "Deep Reserves",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You keep going long after others fall. Your hit point maximum grows with every level."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "bonus", "to": "maxHitPoints", "value": { "kind": "level", "times": 3 } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:steadfast",
+        "name": "Steadfast",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You gain proficiency in Wisdom saving throws. Choose Strength, Constitution or Wisdom, and that score increases by 1."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "proficiency", "type": "save", "ability": "wis" },
+          { "kind": "choose", "id": "option", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": ["steadfast-str", "steadfast-con", "steadfast-wis"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:hedge-magic",
+        "name": "Hedge Magic",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "A village wise one taught you a little magic. Choose a class whose spells you learned it from."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "option", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": ["hedge-magic-cleric", "hedge-magic-druid", "hedge-magic-sorcerer", "hedge-magic-warlock", "hedge-magic-wizard"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:spellpiercer",
+        "name": "Spellpiercer",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your spells of one damage type cut through any ward against it. You can take this feat again for another type."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "You can cast at least one spell",
+        "requires": { "spellcaster": true },
+        "repeatable": true,
+        "effects": [
+          { "kind": "choose", "id": "option", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": ["spellpiercer-necrotic", "spellpiercer-poison", "spellpiercer-psychic", "spellpiercer-radiant"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:spark-focus",
+        "name": "Spark Focus",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your cantrips strike a little harder."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "You can cast at least one spell",
+        "requires": { "spellcaster": true },
+        "effects": [
+          { "kind": "bonus", "to": "cantripDamage", "value": { "kind": "fixed", "value": 1 } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:rite-keeper",
+        "name": "Rite Keeper",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You keep a book of rites and can cast the rituals written in it."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "Intelligence or Charisma 13 or higher",
+        "requires": { "anyAbility": [{ "ability": "int", "min": 13 }, { "ability": "cha", "min": 13 }] },
+        "effects": [
+          { "kind": "choose", "id": "option", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": ["rite-keeper-cleric", "rite-keeper-druid", "rite-keeper-wizard"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:plated-training",
+        "name": "Plated Training",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You drilled in full plate until it felt like a second skin."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "Proficiency with medium armour",
+        "requires": { "armor": "medium" },
+        "effects": [
+          { "kind": "abilityBonus", "ability": "con", "bonus": 1 },
+          { "kind": "proficiency", "type": "armor", "armor": "heavy" }
+        ]
+      },
+      {
+        "id": "test-extras:feat:bulwark",
+        "name": "Bulwark",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "In heavy armour you shrug off blows that would fell others."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "Proficiency with heavy armour",
+        "requires": { "armor": "heavy" },
+        "effects": [
+          { "kind": "abilityBonus", "ability": "con", "bonus": 1 }
+        ]
+      },
+      {
+        "id": "test-extras:feat:muffled-mail",
+        "name": "Muffled Mail",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You pad and oil your medium armour so it makes no sound."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "Proficiency with medium armour",
+        "requires": { "armor": "medium" },
+        "effects": [
+          { "kind": "quietArmor", "category": "medium" }
+        ]
+      },
+      {
+        "id": "test-extras:feat:shield-drill",
+        "name": "Shield Drill",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learned to fight behind a shield."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": "Proficiency with light armour",
+        "requires": { "armor": "light" },
+        "effects": [
+          { "kind": "choose", "id": "ability", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "ability", "from": ["str", "con"], "bonus": 1, "distinct": false } },
+          { "kind": "proficiency", "type": "armor", "armor": "shield" }
+        ]
+      },
+      {
+        "id": "test-extras:feat:bottle-fighter",
+        "name": "Bottle Fighter",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learned to fight in harbour taverns, with whatever lies on the table."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "ability", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "ability", "from": ["dex", "con"], "bonus": 1, "distinct": false } },
+          { "kind": "proficiency", "type": "weapon", "weapon": "Broken bottles" },
+          { "kind": "action", "type": "bonus" }
+        ]
+      },
+      {
+        "id": "test-extras:feat:arms-drill",
+        "name": "Arms Drill",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Choose three simple weapons. You drilled with them until you could use them well."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "weapons", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "weapon", "from": ["club", "handaxe", "javelin", "light-hammer", "sickle", "spear"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:night-watch",
+        "name": "Night Watch",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Years of night watches have made you hard to sneak past."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "bonus", "to": "passivePerception", "value": { "kind": "fixed", "value": 3 } }
+        ]
+      },
+      {
+        "id": "test-extras:feat:drill-adept",
+        "name": "Drill Adept",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn three gambits of the Tactician, and you gain two gambit dice, d4s, which you regain after a short or long rest."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "prerequisite": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "gambits", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "feature", "from": { "childrenOf": "tactician-gambits" } } },
+          { "kind": "resource", "id": "gambit-die", "name": "Gambit die", "max": { "kind": "fixed", "value": 2 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } },
+          { "kind": "note", "label": "Gambit die", "perLevel": ["d4"] }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "test-extras:feature:tide-salt-ward",
+        "name": "Salt Ward",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As an action, you trace a ring of salt around a creature you can see within 30 feet of you."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tide" },
+        "level": 1,
+        "parent": null,
+        "requires": null,
+        "effects": [{ "kind": "action", "type": "action" }]
+      },
+      {
+        "id": "test-extras:feature:tide-channel-divinity-riptide",
+        "name": "Channel Divinity: Riptide",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As an action, you call a pull of cold water around you for 3 rounds. While it lasts you have advantage on Strength checks, and you can steer the current as a bonus action."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tide" },
+        "level": 2,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "state", "id": "riptide", "name": "Riptide", "lasts": "3 rounds", "endsOn": ["unconscious"] },
+          { "kind": "action", "type": "action", "uses": "channel-divinity-1-rest#channel-divinity", "starts": "#riptide" },
+          { "kind": "action", "type": "bonus", "name": "Steer the current" },
+          { "kind": "advantage", "on": "check", "ability": "str", "state": "#riptide" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:dockhand-harbour-friends",
+        "name": "Harbour Friends",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Dock workers and boat crews in any port know your face, and they pass you news or a place to sleep."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "background", "slug": "dockhand" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:feature:gift-of-the-deep-ability",
+        "name": "Gift of the Deep",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Choose Wisdom or Constitution. You gain its spells and cast them with that ability."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "gift-of-the-deep" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [{ "kind": "choose", "id": "ability", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": "children" } }]
+      },
+      {
+        "id": "test-extras:feature:gift-of-the-deep-wis",
+        "name": "Wisdom",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your Wisdom score increases by 1. You learn web, which you can cast once per long rest without a slot. You also learn one 1st-level evocation or illusion spell, which you can cast once per short rest without a slot."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "gift-of-the-deep" },
+        "level": null,
+        "parent": "gift-of-the-deep-ability",
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "wis", "bonus": 1 },
+          {
+            "kind": "spells",
+            "ability": "wis",
+            "spells": [
+              {
+                "spell": "web",
+                "prepared": "known",
+                "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "longRest", "amount": { "kind": "all" }, "onShortRest": null } }
+              }
+            ]
+          },
+          {
+            "kind": "choose",
+            "id": "spell",
+            "count": { "kind": "fixed", "value": 1 },
+            "of": {
+              "type": "spell",
+              "from": { "minLevel": 1, "maxLevel": 1, "school": ["evocation", "illusion"] },
+              "prepared": "known",
+              "ability": "wis",
+              "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "test-extras:feature:gift-of-the-deep-con",
+        "name": "Constitution",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your Constitution score increases by 1. You learn web, which you can cast once per long rest without a slot. You also learn one 1st-level evocation or illusion spell, which you can cast once per short rest without a slot."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "gift-of-the-deep" },
+        "level": null,
+        "parent": "gift-of-the-deep-ability",
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "con", "bonus": 1 },
+          {
+            "kind": "spells",
+            "ability": "con",
+            "spells": [
+              {
+                "spell": "web",
+                "prepared": "known",
+                "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "longRest", "amount": { "kind": "all" }, "onShortRest": null } }
+              }
+            ]
+          },
+          {
+            "kind": "choose",
+            "id": "spell",
+            "count": { "kind": "fixed", "value": 1 },
+            "of": {
+              "type": "spell",
+              "from": { "minLevel": 1, "maxLevel": 1, "school": ["evocation", "illusion"] },
+              "prepared": "known",
+              "ability": "con",
+              "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "test-extras:feature:ridgewalker-spirit-mark",
+        "name": "Spirit Mark",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "At 3rd level, a mountain spirit marks you. Choose the mark of stone or of wind."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "ridgewalker" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "option", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feature", "from": "children" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:ridgewalker-spirit-mark-stone",
+        "name": "Spirit Mark: Stone",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "While raging, you stand as still as the mountain."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "ridgewalker" },
+        "level": 3,
+        "parent": "ridgewalker-spirit-mark",
+        "requires": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:feature:ridgewalker-spirit-mark-wind",
+        "name": "Spirit Mark: Wind",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "While raging and not in heavy armour, you can take a bonus action to move like the wind on the ridge."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "ridgewalker" },
+        "level": 3,
+        "parent": "ridgewalker-spirit-mark",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus", "when": "noHeavyArmor", "state": "rage#raging" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:freeborn-roads",
+        "name": "Roads Walked",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You gain proficiency in two skills from the roads you walked."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "owner": { "type": "subrace", "slug": "freeborn" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "proficiencies", "count": { "kind": "fixed", "value": 2 }, "of": { "type": "skill", "from": ["athletics", "history", "insight", "persuasion", "survival"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:freeborn-talent",
+        "name": "Talent",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You gain one feat of your choice."
+          }
+        ],
+        "rule": "srd-5.1:rule:feats",
+        "owner": { "type": "subrace", "slug": "freeborn" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "feat", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "feat", "from": "any" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hollow-elf-daylight-glare",
+        "name": "Daylight Glare",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Bright daylight dazzles you. You struggle to hit and to search while it shines on you."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subrace", "slug": "hollow-elf" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "disadvantage", "on": "attack", "against": "in bright daylight" },
+          { "kind": "disadvantage", "on": "skill", "skill": "investigation", "against": "that rely on sight, in bright daylight" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:wainwright-wheel-guild",
+        "name": "Wheel Guild",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Wheelwrights and cart makers in any town give you a bench to work at and a meal."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "background", "slug": "wainwright" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:feature:lamplighter-night-rounds",
+        "name": "Night Rounds",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You know which streets stay lit at night and who walks them."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "background", "slug": "lamplighter" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": []
+      },
+      {
+        "id": "test-extras:feature:steadfast-str",
+        "name": "Steadfast: Strength",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your Strength score increases by 1."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "steadfast" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "str", "bonus": 1 }
+        ]
+      },
+      {
+        "id": "test-extras:feature:steadfast-wis",
+        "name": "Steadfast: Wisdom",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your Wisdom score increases by 1."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "steadfast" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "wis", "bonus": 1 }
+        ]
+      },
+      {
+        "id": "test-extras:feature:steadfast-con",
+        "name": "Steadfast: Constitution",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your Constitution score increases by 1."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "steadfast" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "abilityBonus", "ability": "con", "bonus": 1 }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hedge-magic-cleric",
+        "name": "Hedge Magic: Cleric",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn one cleric cantrip and one 1st-level cleric spell, which you can cast once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "hedge-magic" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "cantrip", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "cleric", "maxLevel": 0 }, "prepared": "known", "ability": "wis" } },
+          { "kind": "choose", "id": "spell", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "cleric", "minLevel": 1, "maxLevel": 1 }, "prepared": "known", "ability": "wis", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hedge-magic-druid",
+        "name": "Hedge Magic: Druid",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn one druid cantrip and one 1st-level druid spell, which you can cast once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "hedge-magic" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "cantrip", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "druid", "maxLevel": 0 }, "prepared": "known", "ability": "wis" } },
+          { "kind": "choose", "id": "spell", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "druid", "minLevel": 1, "maxLevel": 1 }, "prepared": "known", "ability": "wis", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hedge-magic-sorcerer",
+        "name": "Hedge Magic: Sorcerer",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn one sorcerer cantrip and one 1st-level sorcerer spell, which you can cast once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "hedge-magic" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "cantrip", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "sorcerer", "maxLevel": 0 }, "prepared": "known", "ability": "cha" } },
+          { "kind": "choose", "id": "spell", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "sorcerer", "minLevel": 1, "maxLevel": 1 }, "prepared": "known", "ability": "cha", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hedge-magic-warlock",
+        "name": "Hedge Magic: Warlock",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn one warlock cantrip and one 1st-level warlock spell, which you can cast once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "hedge-magic" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "cantrip", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "warlock", "maxLevel": 0 }, "prepared": "known", "ability": "cha" } },
+          { "kind": "choose", "id": "spell", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "warlock", "minLevel": 1, "maxLevel": 1 }, "prepared": "known", "ability": "cha", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hedge-magic-wizard",
+        "name": "Hedge Magic: Wizard",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn one wizard cantrip and one 1st-level wizard spell, which you can cast once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "hedge-magic" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "cantrip", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "wizard", "maxLevel": 0 }, "prepared": "known", "ability": "int" } },
+          { "kind": "choose", "id": "spell", "count": { "kind": "fixed", "value": 1 }, "of": { "type": "spell", "from": { "list": "wizard", "minLevel": 1, "maxLevel": 1 }, "prepared": "known", "ability": "int", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:spellpiercer-necrotic",
+        "name": "Spellpiercer: Necrotic",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your spells ignore resistance to necrotic damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "spellpiercer" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "ignoresResistance", "damage": "necrotic", "on": "spells" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:spellpiercer-poison",
+        "name": "Spellpiercer: Poison",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your spells ignore resistance to poison damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "spellpiercer" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "ignoresResistance", "damage": "poison", "on": "spells" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:spellpiercer-psychic",
+        "name": "Spellpiercer: Psychic",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your spells ignore resistance to psychic damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "spellpiercer" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "ignoresResistance", "damage": "psychic", "on": "spells" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:spellpiercer-radiant",
+        "name": "Spellpiercer: Radiant",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your spells ignore resistance to radiant damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "spellpiercer" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "ignoresResistance", "damage": "radiant", "on": "spells" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:rite-keeper-cleric",
+        "name": "Rite Keeper: Cleric",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your book holds three 1st-level cleric spells with the ritual tag."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "rite-keeper" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "rites", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "spell", "from": { "list": "cleric", "minLevel": 1, "maxLevel": 1, "ritual": true }, "prepared": "known", "ability": "wis" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:rite-keeper-druid",
+        "name": "Rite Keeper: Druid",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your book holds three 1st-level druid spells with the ritual tag."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "rite-keeper" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "rites", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "spell", "from": { "list": "druid", "minLevel": 1, "maxLevel": 1, "ritual": true }, "prepared": "known", "ability": "wis" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:rite-keeper-wizard",
+        "name": "Rite Keeper: Wizard",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your book holds three 1st-level wizard spells with the ritual tag."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "feat", "slug": "rite-keeper" },
+        "level": null,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "rites", "count": { "kind": "fixed", "value": 3 }, "of": { "type": "spell", "from": { "list": "wizard", "minLevel": 1, "maxLevel": 1, "ritual": true }, "prepared": "known", "ability": "int" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-war-chest",
+        "name": "War Chest",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You have a store of gambit dice, which you spend on gambits. You regain them all after a short or long rest."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "resource", "id": "gambit-dice", "name": "Gambit dice", "max": { "kind": "perLevel", "values": [0, 0, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5] }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } },
+          { "kind": "note", "label": "Gambit die", "perLevel": ["d6", "d6", "d6", "d6", "d6", "d6", "d6", "d6", "d8", "d8", "d8", "d8", "d8", "d8", "d8", "d8", "d10", "d10", "d10", "d10"] }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-field-studies",
+        "name": "Field Studies",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You spent long nights over games of strategy. You gain proficiency with two gaming sets."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "tools", "count": { "kind": "fixed", "value": 2 }, "of": { "type": "tool", "from": { "category": "gaming" } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits",
+        "name": "Gambits",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You learn two gambits, and more at higher levels. When you learn new gambits you can replace one you know."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "choose", "id": "gambits", "count": { "kind": "perLevel", "values": [0, 0, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 8, 8, 8] }, "of": { "type": "feature", "from": "children" }, "swap": "newPicks" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-feint",
+        "name": "Gambits: Feint",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As a bonus action, you spend a gambit die to unsettle a foe you can see. It can't take reactions until the start of its next turn."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-warning-shout",
+        "name": "Gambits: Warning Shout",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When a creature you can see starts to cast a spell, you spend a gambit die to shout a warning. Each ally who hears it adds the die to its next saving throw against that spell."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "reaction", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-probe",
+        "name": "Gambits: Probe",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When you hit a creature, you spend a gambit die to learn whether it resists or ignores any kind of damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "free", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-fall-back",
+        "name": "Gambits: Fall Back",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As a bonus action, you spend a gambit die to call a retreat. Each ally who hears it can step back up to 10 feet, and no foe gets a free swing at it for that step."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-read-the-field",
+        "name": "Gambits: Read the Field",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When you roll initiative, you spend a gambit die and add it to the initiative of one ally you can see."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "free", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-gambits-steady-word",
+        "name": "Gambits: Steady Word",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When an ally you can see becomes frightened, you spend a gambit die to end that condition on it."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 3,
+        "parent": "tactician-gambits",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "reaction", "uses": "tactician-war-chest#gambit-dice" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:tactician-unbroken",
+        "name": "Unbroken",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When you roll initiative with no gambit dice left, you regain two."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "tactician" },
+        "level": 14,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "free", "regain": { "kind": "resource", "resource": "tactician-war-chest#gambit-dice", "amount": 2, "onInitiative": "noneLeft" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:mist-veil-arts",
+        "name": "Veil Arts",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You can spend 3 ki points to wrap yourself in mist. You also learn dancing lights, cast with Wisdom."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "mist" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "action", "uses": "ki#ki", "amount": 3 },
+          { "kind": "spells", "ability": "wis", "spells": [{ "spell": "dancing-lights", "prepared": "known" }] },
+          { "kind": "note", "label": "Mist Stride distance", "perLevel": ["20", "20", "20", "20", "20", "30", "30", "30", "30", "30", "30", "40", "40", "40", "40", "40", "40", "50", "50", "50"], "from": 6 }
+        ]
+      },
+      {
+        "id": "test-extras:feature:cinder-banked-coals",
+        "name": "Banked Coals",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your cleric cantrips burn hotter. Add your Wisdom modifier to their damage."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "cinder" },
+        "level": 6,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "bonus", "to": "cantripDamage", "value": { "kind": "abilityModifier", "ability": "wis" } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hides-swift-shape",
+        "name": "Swift Shape",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You can use Wild Shape as a bonus action. In beast form you can spend a spell slot as a bonus action to mend 1d6 hit points per slot level."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "hides" },
+        "level": 2,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus", "uses": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#wild-shape", "starts": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#beast-shape" },
+          { "kind": "action", "type": "bonus", "name": "Mend in beast form", "slot": 1, "heal": { "dice": "1d6", "perSlotLevel": true }, "state": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#beast-shape" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hides-pack-forms",
+        "name": "Pack Forms",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You can take the shapes of stronger beasts than other druids, swimming ones from 3rd level and flying ones from 7th."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "hides" },
+        "level": 2,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "creatureRule", "on": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#beast-shape", "rule": "widen", "creatures": { "maxChallenge": ["1/2", "1/2", "1/2", "1", "1", "1", "2", "2", "2", "2", "3", "3", "3", "3", "4", "4", "4", "4", "5", "5"], "swimFrom": 3, "flyFrom": 7 } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hides-keen-claws",
+        "name": "Keen Claws",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "The attacks of your beast forms count as magical."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "hides" },
+        "level": 5,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "creatureRule", "on": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#beast-shape", "rule": "magicalAttacks" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:hides-elder-shape",
+        "name": "Elder Shape",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You can spend a single use of Wild Shape to take the shape of an earth elemental or a fire elemental."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "hides" },
+        "level": 9,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus", "uses": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#wild-shape", "starts": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed#beast-shape", "creatures": { "slugs": ["earth-elemental", "fire-elemental"] } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:houndwarden-trail-hound",
+        "name": "Trail Hound",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "A beast of challenge 1/2 or lower, no larger than Medium, hunts beside you. It adds your proficiency bonus to its attacks, damage and skills."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "houndwarden" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "action" },
+          { "kind": "companion", "id": "hound", "name": "Trail Hound", "role": "companion", "creatures": { "types": ["beast"], "maxChallenge": ["1/2"], "maxSize": "medium" } },
+          { "kind": "creatureRule", "on": "#hound", "rule": "proficiencyBonus", "to": ["attacks", "damage", "skills"] },
+          { "kind": "creatureRule", "on": "#hound", "rule": "minHitPoints", "value": { "kind": "level", "times": 5 } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:houndwarden-pack-bond",
+        "name": "Pack Bond",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your hound's attacks count as magical, and you can command it as a bonus action. It also adds your proficiency bonus to its AC and to all of its saving throws."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "houndwarden" },
+        "level": 6,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "bonus" },
+          { "kind": "creatureRule", "on": "houndwarden-trail-hound#hound", "rule": "magicalAttacks" },
+          { "kind": "creatureRule", "on": "houndwarden-trail-hound#hound", "rule": "proficiencyBonus", "to": ["armorClass", "allSaves"] }
+        ]
+      },
+      {
+        "id": "test-extras:feature:houndwarden-twin-bite",
+        "name": "Twin Bite",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your hound can attack twice when it takes the Attack action."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "houndwarden" },
+        "level": 10,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "creatureRule", "on": "houndwarden-trail-hound#hound", "rule": "attacksPerAction", "count": 2 }
+        ]
+      },
+      {
+        "id": "test-extras:feature:embers-channel-divinity",
+        "name": "Channel Divinity",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You gain two Channel Divinity options: Ember Brand and Kindle Hearth."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "embers" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "feature", "feature": "embers-channel-divinity-ember-brand" },
+          { "kind": "feature", "feature": "embers-channel-divinity-kindle-hearth" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:embers-channel-divinity-ember-brand",
+        "name": "Channel Divinity: Ember Brand",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "When you hit a creature with a melee weapon attack, you can use a bonus action to brand it with holy fire. Until the end of your next turn, you have advantage on attacks against the branded creature."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "embers" },
+        "level": 3,
+        "parent": "embers-channel-divinity",
+        "requires": null,
+        "effects": [
+          { "kind": "state", "id": "brand", "name": "Ember Brand", "lasts": "Until the end of your next turn" },
+          { "kind": "action", "type": "bonus", "uses": "channel-divinity#channel-divinity", "starts": "#brand" },
+          { "kind": "advantage", "on": "attack", "against": "against the branded creature", "state": "#brand" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:embers-channel-divinity-kindle-hearth",
+        "name": "Channel Divinity: Kindle Hearth",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As an action, you light a holy fire in a space within 30 feet of you. For 1 hour it burns without fuel, and each ally who spends Hit Dice beside it regains 2 extra hit points per die."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "embers" },
+        "level": 3,
+        "parent": "embers-channel-divinity",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "action", "uses": "channel-divinity#channel-divinity" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:wardens-channel-divinity",
+        "name": "Channel Divinity",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You gain two Channel Divinity options: Rooted Stand and Warden's Call."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "wardens" },
+        "level": 3,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "feature", "feature": "wardens-channel-divinity-rooted-stand" },
+          { "kind": "feature", "feature": "wardens-channel-divinity-wardens-call" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:wardens-channel-divinity-rooted-stand",
+        "name": "Channel Divinity: Rooted Stand",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As an action, you plant your feet. Nothing can move you until your next turn."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "wardens" },
+        "level": 3,
+        "parent": "wardens-channel-divinity",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "action", "uses": "channel-divinity#channel-divinity" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:wardens-channel-divinity-wardens-call",
+        "name": "Channel Divinity: Warden's Call",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "As an action, you call the creatures of the wild to stand with you."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "wardens" },
+        "level": 3,
+        "parent": "wardens-channel-divinity",
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "action", "uses": "channel-divinity#channel-divinity" }
+        ]
+      },
+      {
+        "id": "test-extras:feature:lantern-wick-lore",
+        "name": "Wick Lore",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You add remove curse to your spellbook."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "lantern" },
+        "level": 5,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "spells", "ability": "spellcasting", "spells": [{ "spell": "remove-curse", "prepared": "known" }] }
+        ]
+      },
+      {
+        "id": "test-extras:feature:lantern-kindled-recall",
+        "name": "Kindled Recall",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Once, you regain one spent spell slot of 4th level or lower."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "lantern" },
+        "level": 6,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "action", "type": "free", "regain": { "kind": "slots", "count": 1, "maxLevel": { "kind": "fixed", "value": 4 } } }
+        ]
+      },
+      {
+        "id": "test-extras:feature:lantern-borrowed-light",
+        "name": "Borrowed Light",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You add blink to your spellbook, and you can cast it once without a slot between short rests."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "lantern" },
+        "level": 10,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "spells", "ability": "spellcasting", "spells": [{ "spell": "blink", "prepared": "known", "freeCasts": { "max": { "kind": "fixed", "value": 1 }, "recovery": { "on": "shortRest", "amount": { "kind": "all" } } } }] }
+        ]
+      },
+      {
+        "id": "test-extras:feature:drum-war-beat",
+        "name": "War Beat",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You can attack twice, instead of once, whenever you take the Attack action on your turn."
+          }
+        ],
+        "rule": null,
+        "owner": { "type": "subclass", "slug": "drum" },
+        "level": 5,
+        "parent": null,
+        "requires": null,
+        "effects": [
+          { "kind": "bonus", "to": "attacksPerAction", "value": { "kind": "fixed", "value": 1 } }
+        ]
+      }
+    ],
+    "spells": [
+      {
+        "id": "test-extras:spell:brine-spark",
+        "name": "Brine Spark",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "You flick a spark of stinging seawater at a creature you can see within range."
+          }
+        ],
+        "rule": null,
+        "level": 0,
+        "school": "conjuration",
+        "castingTime": "1 action",
+        "range": "60 feet",
+        "duration": "Instantaneous",
+        "components": { "verbal": true, "somatic": true, "material": null },
+        "concentration": false,
+        "ritual": false,
+        "classes": ["cleric", "wizard"],
+        "effects": []
+      },
+      {
+        "id": "test-extras:spell:crackling-volley",
+        "name": "Crackling Volley",
+        "edition": "2014",
+        "source": { "book": "Test extras", "page": null },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Your next weapon hit crackles with lightning in place of its own damage, and thunder rolls out around the target."
+          }
+        ],
+        "rule": null,
+        "level": 2,
+        "school": "evocation",
+        "castingTime": "1 bonus action",
+        "range": "Self",
+        "duration": "Concentration, up to 1 minute",
+        "components": { "verbal": true, "somatic": false, "material": null },
+        "concentration": true,
+        "ritual": false,
+        "classes": ["ranger"],
+        "attack": "weapon",
+        "save": { "ability": "con", "success": "half" },
+        "damage": { "rolls": [{ "type": "lightning", "atSlotLevel": { "2": "3d6", "3": "4d6", "4": "5d6", "5": "6d6", "6": "7d6", "7": "8d6", "8": "9d6", "9": "10d6" }, "instead": true }, { "type": "thunder", "atSlotLevel": { "2": "1d4", "3": "2d4", "4": "3d4", "5": "4d4", "6": "5d4", "7": "6d4", "8": "7d4", "9": "8d4" }, "save": true }] },
+        "effects": []
+      }
+    ],
+    "items": [],
+    "magicItems": [],
+    "tools": [],
+    "languages": [],
+    "creatures": [],
+    "references": []
+  }
+}

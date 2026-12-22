@@ -1,0 +1,19 @@
+@use '../styles/layout';
+@use './sheet';
+
+.stat {
+  @include sheet.stat;
+}
+
+.name dd {
+  @include layout.heading-font;
+}
+
+.number dd {
+  @include layout.heading-numbers;
+}
+
+.tag {
+  @include layout.accent-tag;
+  margin-inline-start: var(--space-2);
+}

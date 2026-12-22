@@ -1,0 +1,96 @@
+@mixin inner-rule($background, $rule) {
+  box-shadow:
+    inset 0 0 0 var(--rule-inset) $background,
+    inset 0 0 0 calc(var(--rule-inset) + var(--rule-width)) $rule;
+}
+
+@mixin button-focus-ring {
+  box-shadow:
+    inset 0 0 0 var(--button-focus-gap) var(--color-surface),
+    inset 0 0 0 calc(var(--button-focus-gap) + var(--button-focus-ring)) var(--color-text),
+    inset 0 0 0 var(--rule-inset) var(--_bg),
+    inset 0 0 0 calc(var(--rule-inset) + var(--rule-width)) var(--_rule);
+}
+
+@mixin button {
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--button-border-width) solid transparent;
+  border-radius: var(--radius-button);
+  background: var(--_bg);
+  font: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  text-transform: var(--button-text-transform);
+  clip-path: var(--button-clip-path);
+  cursor: pointer;
+  @include inner-rule(var(--_bg), var(--_rule));
+
+  // The clip path hides the outline, so Notched draws its focus ring inside; other shapes draw nothing extra.
+  &:focus-visible {
+    @include button-focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button;
+  --_bg: var(--color-accent);
+  --_rule: var(--color-on-accent);
+  color: var(--color-on-accent);
+}
+
+@mixin button-secondary {
+  @include button;
+  --_bg: var(--color-accent-tint);
+  --_rule: var(--color-border);
+  border-color: var(--color-input-border);
+  color: var(--color-text);
+}
+
+@mixin button-danger {
+  @include button;
+  --_bg: var(--color-danger);
+  --_rule: var(--color-on-danger);
+  color: var(--color-on-danger);
+}
+
+@mixin icon-button {
+  @include button-secondary;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  padding: 0;
+  color: var(--color-text);
+}
+
+@mixin text-input {
+  min-block-size: var(--touch-target);
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+}
+
+@mixin field-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+
+  &:empty {
+    position: absolute;
+    margin: 0;
+  }
+}

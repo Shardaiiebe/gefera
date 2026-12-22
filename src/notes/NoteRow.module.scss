@@ -1,0 +1,50 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.row {
+  @include list.row;
+  flex-wrap: nowrap;
+}
+
+.tappable {
+  @include list.row-tappable;
+  flex-wrap: nowrap;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.heading {
+  @include layout.heading-font;
+  display: flex;
+  min-inline-size: 0;
+}
+
+.edit {
+  @include list.row-link;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.clip {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

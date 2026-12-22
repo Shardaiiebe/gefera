@@ -1,0 +1,73 @@
+@use '../styles/breakpoints';
+@use '../styles/layout';
+@use '../styles/list';
+
+.list {
+  @include list.list;
+  gap: 0;
+
+  @include breakpoints.wide {
+    display: block;
+    column-count: 2;
+    column-gap: var(--space-6);
+  }
+}
+
+.item {
+  break-inside: avoid;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.button,
+.text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+}
+
+.button {
+  cursor: pointer;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: var(--border-width);
+  block-size: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ability {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.bonus {
+  min-inline-size: var(--marker-size);
+  font-weight: var(--font-weight-bold);
+  text-align: end;
+}
+
+.totals {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.tag {
+  @include layout.accent-tag;
+}

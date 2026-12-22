@@ -1,0 +1,8 @@
+@use '../characters/sheet';
+
+.card {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}

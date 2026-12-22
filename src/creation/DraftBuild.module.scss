@@ -1,0 +1,99 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.group {
+  @include sheet.group;
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.subheading {
+  @include sheet.subheading;
+}
+
+.button {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}
+
+.picked {
+  @include layout.heading-font;
+  margin: 0;
+}
+
+.muted {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.check {
+  @include sheet.check;
+}
+
+.rows {
+  @include list.list;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: var(--touch-target);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.rowText {
+  @include list.row-name;
+  display: flex;
+  flex-direction: column;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.refusal {
+  @include controls.field-error;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  input {
+    inline-size: 100%;
+  }
+}
+
+.scores {
+  display: grid;
+  gap: var(--space-3);
+
+  @include breakpoints.wide {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.total {
+  @include layout.heading-numbers;
+  margin: 0;
+}
+
+.switch {
+  @include sheet.check;
+  font-weight: var(--font-weight-bold);
+}

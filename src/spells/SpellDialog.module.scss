@@ -1,0 +1,33 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.select {
+  @include controls.text-input;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.delete {
+  @include controls.button-danger;
+}
+
+.from {
+  @include layout.status;
+  margin: 0;
+}

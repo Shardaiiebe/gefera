@@ -1,0 +1,104 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.main {
+  @include layout.screen;
+}
+
+.action {
+  @include controls.icon-button;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.barButton {
+  @include controls.button-primary;
+}
+
+.barLink {
+  @include controls.button-primary;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.reason {
+  @include layout.status;
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.note {
+  @include layout.status;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rules {
+  @include sheet.group;
+  list-style: none;
+}
+
+.card {
+  @include sheet.group;
+}
+
+.summary {
+  margin: 0;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.conditionsButton {
+  @include controls.button-secondary;
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}
+
+.endActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.endAction {
+  @include controls.button-secondary;
+}
+
+.stats {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.attackRoll {
+  @include controls.button-secondary;
+  display: block;
+  margin-block-start: var(--space-2);
+  margin-inline-start: auto;
+}

@@ -1,0 +1,104 @@
+@use '../styles/layout';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}
+
+.name {
+  display: -webkit-box;
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--title-max-lines);
+  line-clamp: var(--title-max-lines);
+}
+
+.arrow {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+
+  svg {
+    inline-size: var(--icon-size-small);
+    block-size: var(--icon-size-small);
+  }
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--layer-menu);
+  inline-size: max-content;
+  min-inline-size: min(var(--menu-min-width), 100%);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: calc(-1 * var(--mark-stroke));
+  }
+}
+
+.itemName {
+  min-inline-size: 0;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.check {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.indented {
+  padding-inline-start: var(--space-6);
+}

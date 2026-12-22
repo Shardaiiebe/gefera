@@ -1,0 +1,33 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+}
+
+.all {
+  @include layout.text-link;
+}
+
+.intro,
+.status {
+  @include layout.status;
+}
+
+.list {
+  @include list.list;
+}

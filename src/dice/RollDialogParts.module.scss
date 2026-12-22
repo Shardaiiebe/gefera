@@ -1,0 +1,91 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../characters/sheet';
+@use 'diceArea';
+
+.dialog {
+  @include dialog.dialog;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.title {
+  @include dialog.title;
+  margin: 0;
+}
+
+.line {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  @include layout.accent-tag;
+  flex-shrink: 1;
+  overflow-wrap: anywhere;
+}
+
+.modes {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.critical {
+  display: flex;
+  flex-direction: column;
+}
+
+.actions {
+  @include dialog.actions;
+  margin-block-start: 0;
+}
+
+.secondary {
+  @include controls.button-secondary;
+}
+
+.main {
+  @include controls.button-primary;
+}
+
+.result {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+// So what follows stays put when the dice land.
+.inPlaceOfDice {
+  min-block-size: diceArea.$block-size;
+}

@@ -1,0 +1,7 @@
+@use '../styles/layout';
+
+.about {
+  @include layout.status;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

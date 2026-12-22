@@ -1,0 +1,43 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+@use 'spell-row';
+
+.row {
+  @include list.row-tappable;
+  justify-content: flex-end;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.from {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  @include spell-row.actions;
+}
+
+.prepared {
+  @include sheet.check;
+  justify-content: center;
+  min-inline-size: var(--touch-target);
+}
+
+.action {
+  @include controls.button-secondary;
+}
+
+.reason {
+  @include layout.status;
+  flex-basis: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,31 @@
+@use '../styles/controls';
+@use '../styles/layout';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.button {
+  @include controls.button-secondary;
+}
+
+.status {
+  @include layout.status;
+
+  &:empty {
+    position: absolute;
+    margin: 0;
+  }
+}

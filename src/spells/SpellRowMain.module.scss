@@ -1,0 +1,29 @@
+@use 'spell-row';
+
+.main {
+  @include spell-row.main;
+}
+
+.badge {
+  @include spell-row.badge;
+}
+
+.head {
+  @include spell-row.head;
+}
+
+.name {
+  @include spell-row.name;
+}
+
+.open {
+  @include spell-row.open;
+}
+
+.nameText {
+  min-inline-size: 0;
+}
+
+.details {
+  @include spell-row.details;
+}

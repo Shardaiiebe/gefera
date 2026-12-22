@@ -1,0 +1,180 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../characters/sheet';
+@use 'diceArea';
+
+.dialog {
+  @include dialog.dialog;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.title {
+  @include dialog.title;
+  margin: 0;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+// As tall as the dice area that takes its place, so a roll never moves the history.
+.result {
+  min-block-size: diceArea.$block-size;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.built {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  @include controls.button-secondary;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.secondary {
+  @include controls.button-secondary;
+}
+
+.main {
+  @include controls.button-primary;
+}
+
+.dice {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.die {
+  @include controls.button-secondary;
+  inline-size: 100%;
+  padding-inline: var(--space-2);
+}
+
+.limit {
+  @include layout.status;
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.modifier {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.step {
+  @include controls.icon-button;
+}
+
+.modifierValue {
+  @include layout.heading-numbers;
+  min-inline-size: var(--touch-target);
+  text-align: center;
+  font-size: calc(var(--font-heading-number-scale) * var(--font-size-lg));
+}
+
+.modes {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.hint {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  @include dialog.actions;
+  margin-block-start: 0;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.historyTitle {
+  @include sheet.subheading;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+}
+
+.historyRoll {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.historyTotal {
+  @include layout.heading-numbers;
+  flex-shrink: 0;
+}

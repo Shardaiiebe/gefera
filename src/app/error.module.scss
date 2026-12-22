@@ -1,0 +1,21 @@
+@use '../styles/controls';
+
+.root {
+  --nav-bar-height: 0px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-4);
+}
+
+.message {
+  color: var(--color-text);
+}
+
+.retry {
+  @include controls.button-primary;
+}

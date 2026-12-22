@@ -1,0 +1,20 @@
+.roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  padding: 0 var(--space-2);
+  // Transparent, so forced colours still draw the button.
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-button);
+  background: var(--color-surface-tappable);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}

@@ -1,0 +1,237 @@
+diff --git a/dist/render.d.ts b/dist/render.d.ts
+index b03a41c98ddf78bf608da64ff0853615702be36c..132c6dd11d6e8e44def9624c2090c50def02c1f1 100644
+--- a/dist/render.d.ts
++++ b/dist/render.d.ts
+@@ -24,6 +24,12 @@ interface TrayOptions {
+     sound?: number;
+     /** Recorded clacks for impacts, such as `diceClacks` from `pollyroll/sounds`; read at creation. */
+     clacks?: ClackSet;
++    /**
++     * Gefera patch: the AudioContext for impact sounds, asked on each roll with sound, instead of the
++     * tray's own. Null plays no sound for that roll. Return the same context each time: the tray never
++     * resumes or closes it.
++     */
++    audio?: () => AudioContext | null;
+     /** Speak each settled result through a polite live region; default false. */
+     announce?: boolean;
+ }
+@@ -82,4 +88,32 @@ declare function defineSkin(base: SkinRef, overrides: Partial<Skin>): Skin;
+ /** Adds or replaces the named preset `name`; throws RangeError for values isRollEvent rejects. */
+ declare function registerSkin(name: string, skin: Skin): void;
+ 
+-export { ClackSet, type DiceTray, type LabelSet, MaterialParams, MaterialPreset, PollyrollShaderError, Skin, SkinRef, type TrayOptions, amethyst, aquamarine, brass, classic, createDiceTray, defineSkin, emerald, materialPresets, oak, obsidian, registerSkin, ruby, sapphire, smoke, topaz };
++interface SpawnBounds {
++    minX: number;
++    maxX: number;
++    minZ: number;
++    maxZ: number;
++}
++interface SpawnRng {
++    float: () => number;
++}
++interface SpawnSpot {
++    x: number;
++    z: number;
++    layer: number;
++}
++type SpawnScatter = (rng: SpawnRng, count: number, rMax: number, area: SpawnBounds) => readonly SpawnSpot[] | null;
++/** Gefera patch: the spawn layout, exported for Gefera's tests only. */
++declare const geferaSpawn: {
++    bodyRadii: (event: RollEvent) => number[];
++    createSeedRng: (seed: string) => SpawnRng;
++    defaultDieScale: number;
++    fitScale: (requested: number, radii: readonly number[], aspect: number) => number;
++    scatterSpots: SpawnScatter;
++    throwWave: (rng: SpawnRng, radii: readonly number[], bounds: SpawnBounds, resting?: readonly number[], tossed?: readonly boolean[], scatter?: SpawnScatter) => readonly {
++        position: readonly [number, number, number];
++    }[];
++    trayBounds: (aspect: number, dieScale: number) => SpawnBounds;
++};
++
++export { geferaSpawn, ClackSet, type DiceTray, type LabelSet, MaterialParams, MaterialPreset, PollyrollShaderError, Skin, SkinRef, type TrayOptions, amethyst, aquamarine, brass, classic, createDiceTray, defineSkin, emerald, materialPresets, oak, obsidian, registerSkin, ruby, sapphire, smoke, topaz };
+diff --git a/dist/render.js b/dist/render.js
+index b1fc1a99eee6669694494b62f91cc945a90bb61b..6afa662b526360408476c2a476367954b040ac1d 100644
+--- a/dist/render.js
++++ b/dist/render.js
+@@ -330,7 +330,7 @@ function labelIndex(set, readout) {
+ }
+ function labelUnderline(set, readout) {
+   const text = labelText(set, readout);
+-  const marked = set === "d10" || set === "d12" || set === "d20" || set === "d100ones";
++  const marked = set === "d6" || set === "d8" || set === "d10" || set === "d12" || set === "d20" || set === "d100ones";
+   return marked && (text === "6" || text === "9");
+ }
+ function readoutForValue(set, value) {
+@@ -858,7 +858,61 @@ function spawnCapacity(rMax, bounds) {
+   const m = rMax + 0.25;
+   return fitAcross(bounds.maxX - bounds.minX, m) * fitAcross(bounds.maxZ - bounds.minZ, m);
+ }
+-function throwWave(rng, radii, bounds, resting = [], tossed = []) {
++var SCATTER_GAP = 0.2;
++var SCATTER_PICKS = 6;
++var SCATTER_PASSES = 256;
++var SCATTER_PUSH = 1.5;
++// Gefera patch: random spawn spots in place of a grid. Each spot is the one of SCATTER_PICKS random
++// candidates in `area` farthest from the spots before it; then pairs closer than 2 * rMax + SCATTER_GAP
++// are pushed apart. Null when they still overlap after SCATTER_PASSES passes; throwWave then uses its grid.
++function scatterSpots(rng, count, rMax, area) {
++  const min = 2 * rMax + SCATTER_GAP;
++  const xs = new Float64Array(count);
++  const zs = new Float64Array(count);
++  for (let i = 0; i < count; i++) {
++    let far = -1;
++    for (let k = 0; k < SCATTER_PICKS; k++) {
++      const x = area.minX + (area.maxX - area.minX) * rng.float();
++      const z = area.minZ + (area.maxZ - area.minZ) * rng.float();
++      let near = Infinity;
++      for (let j = 0; j < i; j++) {
++        const dx = x - xs[j];
++        const dz = z - zs[j];
++        near = Math.min(near, dx * dx + dz * dz);
++      }
++      if (near > far) {
++        far = near;
++        xs[i] = x;
++        zs[i] = z;
++      }
++    }
++  }
++  for (let pass = 0; pass < SCATTER_PASSES; pass++) {
++    let moved = false;
++    for (let i = 0; i < count; i++) {
++      for (let j = i + 1; j < count; j++) {
++        const dx = xs[j] - xs[i];
++        const dz = zs[j] - zs[i];
++        const lenSq = dx * dx + dz * dz;
++        if (lenSq >= min * min) continue;
++        moved = true;
++        const len = Math.sqrt(lenSq);
++        const ux = len > 1e-9 ? dx / len : 1;
++        const uz = len > 1e-9 ? dz / len : 0;
++        const push = (min - len) / 2 * SCATTER_PUSH + 1e-6;
++        xs[i] = clampInto(xs[i] - ux * push, area.minX, area.maxX);
++        zs[i] = clampInto(zs[i] - uz * push, area.minZ, area.maxZ);
++        xs[j] = clampInto(xs[j] + ux * push, area.minX, area.maxX);
++        zs[j] = clampInto(zs[j] + uz * push, area.minZ, area.maxZ);
++      }
++    }
++    if (!moved) {
++      return Array.from(xs, (x, i) => ({ x, z: zs[i], layer: 0 }));
++    }
++  }
++  return null;
++}
++function throwWave(rng, radii, bounds, resting = [], tossed = [], scatter = scatterSpots) {
+   let hx = 0;
+   let hz = 0;
+   let lenSq = 0;
+@@ -882,7 +936,6 @@ function throwWave(rng, radii, bounds, resting = [], tossed = []) {
+   while (k * k < count) k++;
+   const c = Math.min(fitAcross(bounds.maxX - bounds.minX, m), Math.max(k, Math.ceil(count / fitZ)));
+   const r = Math.min(fitZ, Math.ceil(count / c));
+-  const perLayer = c * r;
+   const back = 0.35 * Math.min((bounds.maxX - bounds.minX) / 2, (bounds.maxZ - bounds.minZ) / 2);
+   const bx = (c - 1) / 2 * d + m;
+   const bz = (r - 1) / 2 * d + m;
+@@ -917,13 +970,29 @@ function throwWave(rng, radii, bounds, resting = [], tossed = []) {
+       }
+     }
+   }
+-  return radii.map((radius, i) => {
++  const ex = Math.min((bounds.maxX - bounds.minX) / 2, bx + d);
++  const ez = Math.min((bounds.maxZ - bounds.minZ) / 2, bz + d);
++  const rx = clampInto(cx, bounds.minX + ex, bounds.maxX - ex);
++  const rz = clampInto(cz, bounds.minZ + ez, bounds.maxZ - ez);
++  const spots = scatter(rng, count, rMax, {
++    minX: rx - ex + rMax,
++    maxX: rx + ex - rMax,
++    minZ: rz - ez + rMax,
++    maxZ: rz + ez - rMax
++  }) ?? radii.map((_, i) => {
++    const perLayer = c * r;
+     const layer = Math.floor(i / perLayer);
+     const j = i - layer * perLayer;
+     const col = j % c;
+     const row = Math.floor(j / c);
+-    const x = cx + (col - (c - 1) / 2) * d + (2 * rng.float() - 1) * 0.15;
+-    const z = cz + (row - (r - 1) / 2) * d + (2 * rng.float() - 1) * 0.15;
++    return {
++      x: cx + (col - (c - 1) / 2) * d + (2 * rng.float() - 1) * 0.15,
++      z: cz + (row - (r - 1) / 2) * d + (2 * rng.float() - 1) * 0.15,
++      layer
++    };
++  });
++  return radii.map((radius, i) => {
++    const { x, z, layer } = spots[i];
+     const y = 2.2 + 0.6 * rng.float() + layer * (2 * rMax + 1.1);
+     let ux = 0;
+     let uy = 0;
+@@ -2215,6 +2284,9 @@ function slots(event) {
+   }
+   return out;
+ }
++function bodyRadii(event) {
++  return slots(event).map((b) => getPolyhedron(shapeOf(b.labelSet)).radius);
++}
+ function planRoll(event, bounds) {
+   const list = slots(event);
+   const shapes = list.map((s) => shapeOf(s.labelSet));
+@@ -3003,8 +3075,9 @@ function writePose(b, s, row, out, o) {
+   out[o + 6] = w * r[2] + x * r[1] - y * r[0] + z * r[3];
+   out[o + 7] = w * r[3] - x * r[0] - y * r[1] - z * r[2];
+ }
++var DEFAULT_DIE_SCALE = 2;
+ function createDiceTray(target, opts = {}) {
+-  let dieScale = checkScale(opts.dieScale ?? 2);
++  let dieScale = checkScale(opts.dieScale ?? DEFAULT_DIE_SCALE);
+   const clacks = opts.clacks;
+   if (clacks !== void 0 && (clacks.clacks.length === 0 || clacks.clacks.some(
+     ([start, ms]) => !Number.isFinite(start) || !Number.isFinite(ms) || ms <= 0
+@@ -3464,7 +3537,7 @@ function createDiceTray(target, opts = {}) {
+       const skin = skinGpu(resolveSkin(event.skin ?? traySkin));
+       if (!lost) program(gl, skin.key, skin.fragment);
+       fit();
+-      const radii = slots(event).map((b) => getPolyhedron(shapeOf(b.labelSet)).radius);
++      const radii = bodyRadii(event);
+       const scale2 = fitScale(dieScale, radii, aspect);
+       let plan;
+       try {
+@@ -3517,9 +3590,10 @@ function createDiceTray(target, opts = {}) {
+         return done;
+       }
+       loop();
+-      if (sound > 0 && typeof AudioContext === "function") {
++      const given = sound > 0 && opts.audio !== void 0 ? opts.audio() : void 0;
++      if (given !== null && sound > 0 && typeof AudioContext === "function") {
+         if (audio === null) {
+-          const ctx = new AudioContext();
++          const ctx = given ?? new AudioContext();
+           audio = { ctx, noise: noiseBuffer(ctx) };
+           if (clacks !== void 0) {
+             decoded = void 0;
+@@ -3537,7 +3611,7 @@ function createDiceTray(target, opts = {}) {
+             });
+           }
+         }
+-        if (audio.ctx.state === "suspended") void audio.ctx.resume();
++        if (opts.audio === void 0 && audio.ctx.state === "suspended") void audio.ctx.resume();
+         r.sound = sound;
+       }
+       return done;
+@@ -3596,7 +3670,7 @@ function createDiceTray(target, opts = {}) {
+         canvas.removeAttribute("aria-label");
+       }
+       live?.remove();
+-      void audio?.ctx.close();
++      if (opts.audio === void 0) void audio?.ctx.close();
+       audio = null;
+     }
+   };
+@@ -3613,4 +3687,6 @@ function createDiceTray(target, opts = {}) {
+   return tray;
+ }
+ 
+-export { PollyrollShaderError, amethyst, aquamarine, brass, classic, createDiceTray, defineSkin, emerald, materialPresets, oak, obsidian, registerSkin, ruby, sapphire, smoke, topaz };
++var geferaSpawn = { bodyRadii, createSeedRng, defaultDieScale: DEFAULT_DIE_SCALE, fitScale, scatterSpots, throwWave, trayBounds };
++
++export { geferaSpawn, PollyrollShaderError, amethyst, aquamarine, brass, classic, createDiceTray, defineSkin, emerald, materialPresets, oak, obsidian, registerSkin, ruby, sapphire, smoke, topaz };

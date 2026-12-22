@@ -1,0 +1,79 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use './sheet';
+
+.saves {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  @include sheet.subheading;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.label {
+  min-inline-size: var(--row-name-min-width);
+}
+
+.marks {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  inline-size: var(--marker-size);
+  block-size: var(--marker-size);
+
+  &::before {
+    content: '';
+    inline-size: var(--mark-size);
+    block-size: var(--mark-size);
+    border: var(--mark-stroke) solid var(--color-input-border);
+    border-radius: var(--radius-round);
+  }
+}
+
+.success::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.failure::before {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}
+
+.status {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+
+  // Stays in the page while empty, so the live region announces the status when it arrives.
+  &:empty {
+    position: absolute;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.button {
+  @include controls.button-secondary;
+}

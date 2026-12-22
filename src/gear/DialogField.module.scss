@@ -1,0 +1,33 @@
+@use '../styles/controls';
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.input {
+  @include controls.text-input;
+}
+
+.numberInput {
+  @include controls.text-input;
+  inline-size: var(--number-input-width);
+}
+
+.textarea {
+  @include controls.text-input;
+  resize: vertical;
+}
+
+.code {
+  @include controls.text-input;
+  resize: vertical;
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,15 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.row {
+  @include list.row-tappable;
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.link {
+  @include list.row-link;
+}

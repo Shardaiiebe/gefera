@@ -1,0 +1,38 @@
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.fields {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+
+  input:not(.amount input) {
+    @include layout.heading-numbers;
+  }
+}
+
+.amount {
+  flex-basis: 100%;
+}
+
+.status {
+  @include layout.visually-hidden;
+}
+
+.withNote {
+  display: flex;
+  flex-direction: column;
+}
+
+.note {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.line {
+  @include layout.status;
+  flex-basis: 100%;
+  margin: 0;
+}

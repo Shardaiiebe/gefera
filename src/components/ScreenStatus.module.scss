@@ -1,0 +1,9 @@
+@use '../styles/layout';
+
+.main {
+  @include layout.screen;
+}
+
+.status {
+  @include layout.status;
+}

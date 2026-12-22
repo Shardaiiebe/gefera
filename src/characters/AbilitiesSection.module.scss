@@ -1,0 +1,33 @@
+@use '../styles/layout';
+@use './sheet';
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.card {
+  @include sheet.group;
+}
+
+.legend {
+  @include sheet.group-legend;
+  @include layout.heading-font;
+}
+
+.fields {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.check {
+  @include sheet.check;
+}

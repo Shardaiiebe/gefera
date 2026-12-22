@@ -1,0 +1,165 @@
+@use '../../styles/controls';
+@use '../../styles/layout';
+@use '../../characters/sheet';
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.box {
+  @include sheet.group;
+  gap: var(--space-3);
+}
+
+.boxLegend {
+  @include sheet.group-legend;
+}
+
+.boxClosed {
+  padding-block: 0;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.pickedName {
+  @include layout.heading-font;
+  margin: 0;
+}
+
+.button {
+  @include controls.button-secondary;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+// A row's fields and its Remove on one line, the first field taking the room left.
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+
+  > :first-child {
+    flex: 1 1 0;
+  }
+}
+
+// A term's fields and its Remove, wrapping on a narrow screen.
+.term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+
+  > :first-child {
+    flex: 1 1 auto;
+  }
+}
+
+.remove {
+  @include controls.icon-button;
+  flex-shrink: 0;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.moreToggle,
+.boxToggle {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+
+  &[aria-expanded='true'] .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.boxToggle {
+  color: var(--color-text);
+}
+
+.arrow {
+  display: flex;
+
+  svg {
+    inline-size: var(--icon-size-small);
+    block-size: var(--icon-size-small);
+  }
+}
+
+.foldBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  &[hidden] {
+    display: none;
+  }
+}

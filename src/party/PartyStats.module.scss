@@ -1,0 +1,37 @@
+@use '../styles/layout';
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+
+  dt {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--touch-target);
+    margin: 0;
+  }
+}
+
+.value {
+  @include layout.heading-numbers;
+  white-space: nowrap;
+}
+
+.spoken {
+  @include layout.visually-hidden;
+}

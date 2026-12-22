@@ -1,0 +1,53 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.row {
+  @include list.row-tappable;
+}
+
+.initial {
+  @include list.row-initial;
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+}
+
+.link {
+  @include list.row-link;
+}
+
+.actions {
+  @include list.row-actions;
+  flex-wrap: wrap;
+}
+
+.conditions {
+  flex-basis: 100%;
+}
+
+.line {
+  @include layout.status;
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.dismissed {
+  .initial {
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .link {
+    color: var(--color-text-muted);
+  }
+}
+
+.action {
+  @include controls.button-secondary;
+}

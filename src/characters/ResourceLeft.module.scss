@@ -1,0 +1,35 @@
+@use '../styles/dots';
+@use '../styles/layout';
+
+.resource {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+.dots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dotRow {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.dot {
+  @include dots.dot;
+}
+
+.spent {
+  @include dots.spent;
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}

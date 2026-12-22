@@ -1,0 +1,52 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+
+.area {
+  position: fixed;
+  left: calc(var(--space-4) + var(--safe-left));
+  right: calc(var(--space-4) + var(--safe-right));
+  inset-block-end: calc(var(--space-4) + var(--safe-bottom) + var(--nav-bar-height));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-block-size: var(--error-area-max-height);
+  overflow-y: auto;
+  z-index: var(--layer-messages);
+
+  @include breakpoints.wide {
+    left: auto;
+    inset-block-end: calc(var(--space-4) + var(--safe-bottom));
+    inline-size: var(--dialog-max-width);
+  }
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-danger-border);
+  border-radius: var(--radius-card);
+  background: var(--color-danger-surface);
+  color: var(--color-text);
+  @include controls.inner-rule(var(--color-danger-surface), var(--color-danger-border));
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.dismiss {
+  @include controls.button-danger;
+  flex-shrink: 0;
+}

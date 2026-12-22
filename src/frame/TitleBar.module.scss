@@ -1,0 +1,67 @@
+.bar {
+  display: none;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--layer-frame);
+  align-items: stretch;
+  block-size: var(--title-bar-height);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  user-select: none;
+
+  :root[data-title-bar] & {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding-inline: var(--space-3);
+  color: var(--color-accent);
+}
+
+.name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.buttons {
+  display: flex;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--title-bar-button-width);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+
+  &:hover,
+  &:focus-visible,
+  &[data-hover] {
+    background: var(--color-border);
+  }
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: calc(-1 * var(--mark-stroke));
+  }
+}
+
+.close {
+  &:hover,
+  &:focus-visible {
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+  }
+}

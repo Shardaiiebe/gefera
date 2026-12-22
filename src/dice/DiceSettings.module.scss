@@ -1,0 +1,42 @@
+@use '../styles/layout';
+@use '../styles/list';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+  margin: 0;
+}
+
+.options {
+  @include list.list;
+}
+
+.option {
+  @include list.row-tappable;
+  cursor: pointer;
+}
+
+.switch {
+  flex-shrink: 0;
+  inline-size: var(--icon-size-small);
+  block-size: var(--icon-size-small);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}
+
+.name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

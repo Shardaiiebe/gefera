@@ -1,0 +1,4 @@
+// Wraps between parts first, and inside one only when it alone is wider than the line.
+.part {
+  display: inline-block;
+}

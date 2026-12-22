@@ -1,0 +1,62 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.main {
+  @include layout.screen;
+}
+
+.delete {
+  @include controls.icon-button;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.parts {
+  @include list.list;
+}
+
+.card {
+  @include list.row-tappable;
+}
+
+.cardText {
+  @include list.row-name;
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  @include list.row-link;
+  @include layout.heading-font;
+}
+
+.state {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.finishButton {
+  @include controls.button-primary;
+}
+
+.stillToDo {
+  @include layout.status;
+}

@@ -1,0 +1,30 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use './sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.note {
+  @include layout.status;
+  margin: 0;
+}
+
+.lines {
+  @include list.list;
+  gap: var(--space-1);
+  font-weight: var(--font-weight-bold);
+}
+
+.spend {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}

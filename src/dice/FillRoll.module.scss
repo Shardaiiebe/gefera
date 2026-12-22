@@ -1,0 +1,15 @@
+@use '../styles/controls';
+@use '../styles/layout';
+
+.roll {
+  @include controls.button-secondary;
+}
+
+// Under the field and its Roll, on a line of its own.
+.line {
+  @include layout.status;
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}

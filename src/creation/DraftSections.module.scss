@@ -1,0 +1,74 @@
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.method {
+  @include sheet.group;
+}
+
+.methodChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.methodChoice {
+  @include sheet.check;
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}
+
+.methodStatus {
+  @include layout.status;
+  margin: 0;
+
+  &:empty {
+    position: absolute;
+  }
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  input {
+    inline-size: 100%;
+  }
+}
+
+.combat {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.saves {
+  @include list.list;
+  gap: 0;
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.check {
+  @include sheet.check;
+  flex: 1;
+}
+
+.bonus {
+  min-inline-size: var(--marker-size);
+  font-weight: var(--font-weight-bold);
+  text-align: end;
+}

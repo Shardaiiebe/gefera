@@ -1,0 +1,248 @@
+{
+  "format": "gefera-pack",
+  "formatVersion": 4,
+  "id": "gloam-cloak",
+  "name": "Gloam Cloak",
+  "version": 1,
+  "edition": "2014",
+  "source": {
+    "name": "Gloam Cloak",
+    "url": null
+  },
+  "licence": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "attribution": "A Gefera test fixture: a made-up \"Gloam Cloak\" and its shadow. The shadow's stat block follows the Shadow of the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document and licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "notices": [],
+  "optionalRules": [],
+  "entries": {
+    "classes": [],
+    "subclasses": [],
+    "races": [],
+    "subraces": [],
+    "backgrounds": [],
+    "feats": [],
+    "features": [],
+    "spells": [],
+    "items": [],
+    "magicItems": [
+      {
+        "id": "gloam-cloak:magic-item:gloam-cloak",
+        "name": "Gloam Cloak",
+        "edition": "2014",
+        "source": {
+          "book": "Gloam Cloak",
+          "page": null
+        },
+        "facts": [],
+        "text": [
+          {
+            "kind": "paragraph",
+            "lead": null,
+            "text": "Grey wool that drinks the light around it."
+          }
+        ],
+        "rule": null,
+        "kind": "wondrous",
+        "rarity": "rare",
+        "attunement": {
+          "required": true,
+          "by": null
+        },
+        "charges": null,
+        "weightHundredths": null,
+        "isContainer": false,
+        "contentsWeightless": false,
+        "variantOf": null,
+        "weapon": null,
+        "armor": null,
+        "effects": [
+          {
+            "kind": "state",
+            "id": "hood-up",
+            "name": "Hood up"
+          },
+          {
+            "kind": "action",
+            "type": "action",
+            "name": "Draw the hood",
+            "starts": "#hood-up",
+            "unlessState": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "note",
+            "label": "Hood up",
+            "perLevel": ["Others have disadvantage on Perception checks to spot you. You can Hide as a bonus action in dim light."],
+            "line": "Hide",
+            "state": "#hood-up"
+          },
+          {
+            "kind": "action",
+            "type": "bonus",
+            "name": "Hide",
+            "state": "#hood-up",
+            "unlessState": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "action",
+            "type": "bonus",
+            "name": "Turn the weave",
+            "unlessState": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "note",
+            "label": "Turn the weave",
+            "perLevel": ["Make the cloak look plain, fine or worn, in any colour."],
+            "line": "Turn the weave"
+          },
+          {
+            "kind": "stateChange",
+            "of": "tide-channel-divinity-riptide#riptide",
+            "lasts": "10 minutes",
+            "drops": ["Steer the current"]
+          },
+          {
+            "kind": "note",
+            "label": "Thin thread",
+            "perLevel": ["Riptide also ends if your concentration breaks or the shadow drops to 0 hit points."],
+            "state": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "note",
+            "label": "Concentration",
+            "perLevel": ["One concentration roll covers you and the shadow."],
+            "state": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "note",
+            "label": "Telepathy",
+            "perLevel": ["Within 60 feet you give the shadow orders in your mind. Moving it needs no bonus action."],
+            "state": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "note",
+            "label": "Initiative",
+            "perLevel": ["The shadow acts on your initiative, right after you. With no orders it uses the Dodge action and keeps clear of danger."],
+            "state": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "action",
+            "type": "action",
+            "name": "Borrowed eyes",
+            "state": "tide-channel-divinity-riptide#riptide"
+          },
+          {
+            "kind": "companion",
+            "id": "shadow",
+            "name": "Shadow",
+            "role": "summon",
+            "creatures": {
+              "slugs": ["loose-shadow"]
+            },
+            "state": "tide-channel-divinity-riptide#riptide"
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "languages": [],
+    "creatures": [
+      {
+        "id": "gloam-cloak:creature:loose-shadow",
+        "name": "Loose Shadow",
+        "edition": "2014",
+        "source": {
+          "book": "SRD 5.1",
+          "page": null
+        },
+        "facts": [],
+        "text": [],
+        "rule": null,
+        "effects": [],
+        "size": "medium",
+        "creatureType": "undead",
+        "swarm": null,
+        "alignment": "chaotic evil",
+        "armorClass": {
+          "value": 12,
+          "note": null
+        },
+        "hitPoints": {
+          "average": 16,
+          "dice": {
+            "die": "d8",
+            "count": 3
+          }
+        },
+        "speed": {
+          "walk": 40
+        },
+        "scores": {
+          "str": 6,
+          "dex": 14,
+          "con": 13,
+          "int": 6,
+          "wis": 10,
+          "cha": 8
+        },
+        "saves": [],
+        "skills": [
+          {
+            "skill": "stealth",
+            "bonus": 4
+          }
+        ],
+        "senses": [
+          {
+            "sense": "darkvision",
+            "range": 60
+          }
+        ],
+        "passivePerception": 10,
+        "languages": null,
+        "challenge": "1/2",
+        "proficiencyBonus": 2,
+        "vulnerabilities": ["radiant"],
+        "resistances": ["acid", "cold", "fire", "lightning", "thunder", "bludgeoning, piercing, and slashing from nonmagical attacks"],
+        "immunities": ["necrotic", "poison"],
+        "conditionImmunities": ["exhaustion", "frightened", "grappled", "paralyzed", "petrified", "poisoned", "prone", "restrained"],
+        "traits": [
+          {
+            "name": "Amorphous",
+            "text": "The shadow can move through a space as narrow as 1 inch wide without squeezing."
+          },
+          {
+            "name": "Shadow Stealth",
+            "text": "While in dim light or darkness, the shadow can take the Hide action as a bonus action. Its stealth bonus is also improved to +6."
+          },
+          {
+            "name": "Sunlight Weakness",
+            "text": "While in sunlight, the shadow has disadvantage on attack rolls, ability checks, and saving throws."
+          }
+        ],
+        "attacks": [
+          {
+            "name": "Strength Drain",
+            "type": "melee",
+            "toHit": 4,
+            "ability": "dex",
+            "reach": 5,
+            "range": null,
+            "damage": [
+              {
+                "dice": "2d6",
+                "bonus": 2,
+                "type": "necrotic"
+              }
+            ],
+            "text": "The target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest. If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+            "uses": null
+          }
+        ],
+        "actions": []
+      }
+    ],
+    "references": []
+  }
+}

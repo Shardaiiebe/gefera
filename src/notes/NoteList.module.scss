@@ -1,0 +1,6 @@
+@use '../styles/controls';
+
+.add {
+  @include controls.button-primary;
+  align-self: flex-start;
+}

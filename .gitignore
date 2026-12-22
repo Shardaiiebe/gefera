@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Build
+/build
+/dist
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+/.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env*.local
+
+# Agents
+/.claude/settings.local.json

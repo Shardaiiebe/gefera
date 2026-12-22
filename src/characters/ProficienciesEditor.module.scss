@@ -1,0 +1,133 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+@use './sheet';
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  @include breakpoints.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.heading {
+  @include sheet.subheading;
+}
+
+.tool {
+  @include sheet.group;
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.entry {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.field {
+  flex: 1;
+  min-inline-size: 0;
+
+  input {
+    inline-size: 100%;
+  }
+}
+
+.ability {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.abilityLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.select {
+  @include controls.text-input;
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-6);
+}
+
+.levelGroup {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.levelLegend {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.levelOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.level {
+  @include sheet.check;
+}
+
+.remove {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}
+
+.entry .remove {
+  align-self: flex-end;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.addButton {
+  @include controls.button-secondary;
+}
+
+.limit {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.added {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+
+  // Out of the flow but still in the page, so filling it is announced.
+  &:empty {
+    position: absolute;
+  }
+}

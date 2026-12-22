@@ -1,0 +1,86 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+@use '../characters/sheet';
+
+// The groups scroll between the title and the buttons, so the buttons stay in view on a small screen.
+.dialog {
+  @include dialog.dialog;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.title {
+  @include dialog.title;
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-block-size: 0;
+  margin-block-start: var(--space-4);
+  overflow-y: auto;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  @include sheet.subheading;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  @include controls.button-secondary;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  &[aria-pressed='true'],
+  &:has(.radio:checked) {
+    --_bg: var(--color-accent);
+    --_rule: var(--color-on-accent);
+    color: var(--color-on-accent);
+  }
+
+  &:has(.radio:focus-visible) {
+    @include controls.button-focus-ring;
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}
+
+.radio {
+  @include layout.visually-hidden;
+}
+
+.switch {
+  @include sheet.check;
+}
+
+.actions {
+  @include dialog.actions;
+  flex-shrink: 0;
+}
+
+.secondary {
+  @include controls.button-secondary;
+}
+
+.main {
+  @include controls.button-primary;
+}

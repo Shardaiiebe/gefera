@@ -1,0 +1,113 @@
+@use '../characters/sheet';
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.browser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.search {
+  @include controls.text-input;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  @include controls.button-secondary;
+
+  &[aria-pressed='true'] {
+    --_bg: var(--color-accent);
+    --_rule: var(--color-on-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+.status {
+  @include layout.status;
+  margin: 0;
+
+  // Out of the flow but still in the page, so filling it is announced.
+  &:empty {
+    position: absolute;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  @include sheet.subheading;
+}
+
+.list {
+  @include list.list;
+}
+
+.row {
+  @include list.row-tappable;
+  flex-wrap: nowrap;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.name {
+  @include layout.heading-font;
+  display: flex;
+  min-inline-size: 0;
+}
+
+.open {
+  @include list.row-link;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.more {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}

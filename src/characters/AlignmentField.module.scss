@@ -1,0 +1,77 @@
+@use '../styles/controls';
+
+.alignment {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-block-end: var(--space-1);
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+}
+
+// Stacked, so "Chaotic neutral" keeps whole words in a third of a 360 px screen.
+.grid .choice {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+}
+
+.selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+}
+
+.radio {
+  flex-shrink: 0;
+  inline-size: var(--icon-size-small);
+  block-size: var(--icon-size-small);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+}
+
+.name {
+  min-inline-size: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.clear {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}

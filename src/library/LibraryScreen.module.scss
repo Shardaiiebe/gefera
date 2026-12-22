@@ -1,0 +1,17 @@
+@use '../styles/layout';
+
+.main {
+  @include layout.screen;
+}
+
+.browse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.heading {
+  @include layout.section-title;
+  margin: 0;
+}

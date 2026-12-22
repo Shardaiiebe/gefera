@@ -1,0 +1,78 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.coin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.select {
+  @include controls.text-input;
+}
+
+.check {
+  @include sheet.check;
+}
+
+.hint {
+  @include layout.status;
+  margin: 0;
+}
+
+.delete {
+  @include controls.button-danger;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.notesHeading {
+  @include sheet.subheading;
+  overflow-wrap: anywhere;
+}
+
+.noteList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  @include controls.button-secondary;
+  display: flex;
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+.clip {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.addNote {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}

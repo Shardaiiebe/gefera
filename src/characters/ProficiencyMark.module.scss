@@ -1,0 +1,46 @@
+.mark {
+  --mark-ink: var(--color-text);
+  --mark-faint: var(--color-text-muted);
+  --mark-halo: var(--color-surface);
+  flex-shrink: 0;
+  inline-size: var(--proficiency-mark-size);
+  block-size: var(--proficiency-mark-size);
+}
+
+.halo {
+  fill: var(--mark-halo);
+}
+
+.ink {
+  fill: var(--mark-ink);
+}
+
+.line,
+.back,
+.filled {
+  stroke-width: var(--mark-stroke);
+}
+
+.line {
+  fill: none;
+  stroke: var(--mark-ink);
+}
+
+.back {
+  fill: none;
+  stroke: var(--mark-faint);
+}
+
+.filled {
+  fill: var(--mark-ink);
+  stroke: var(--mark-ink);
+}
+
+@media (forced-colors: active) {
+  .mark {
+    --mark-ink: CanvasText;
+    --mark-faint: CanvasText;
+    --mark-halo: Canvas;
+    forced-color-adjust: none;
+  }
+}

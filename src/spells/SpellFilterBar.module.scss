@@ -1,0 +1,94 @@
+@use '../styles/controls';
+@use '../styles/layout';
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-3);
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.input {
+  @include controls.text-input;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  padding-inline-start: calc(var(--space-3) + var(--icon-size) + var(--space-2));
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}
+
+// The badge sits outside the button, so a clipped button shape doesn't cut it off.
+.filter {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.filterButton {
+  @include controls.icon-button;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: calc(var(--space-2) * -1);
+  inset-inline-end: calc(var(--space-2) * -1);
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--count-badge-size);
+  block-size: var(--count-badge-size);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  @include controls.button-secondary;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.disc {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  padding: var(--space-1);
+  border-radius: var(--radius-round);
+  background: var(--color-surface-raised);
+}

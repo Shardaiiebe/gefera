@@ -1,0 +1,42 @@
+@use '../../styles/controls';
+@use '../../styles/layout';
+@use '../../characters/sheet';
+
+.choices {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--row-name-min-width), 1fr));
+  column-gap: var(--space-3);
+}
+
+.check {
+  @include sheet.check;
+  overflow-wrap: anywhere;
+}
+
+.extra {
+  @include controls.button-secondary;
+}
+
+.hint,
+.status {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+}
+
+.status:empty {
+  position: absolute;
+  margin: 0;
+}

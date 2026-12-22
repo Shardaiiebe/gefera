@@ -1,0 +1,41 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use './sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.switch {
+  @include sheet.check;
+}
+
+.text {
+  @include layout.status;
+  margin: 0;
+}
+
+.classRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.error {
+  @include controls.field-error;
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.back {
+  @include controls.button-secondary;
+}

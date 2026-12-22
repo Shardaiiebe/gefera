@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "system-bars",
+  "description": "status and navigation bar icons follow the app theme",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "android"
+  ],
+  "permissions": [
+    "system-bars:allow-set-theme"
+  ]
+}

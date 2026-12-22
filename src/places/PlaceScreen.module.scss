@@ -1,0 +1,27 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+
+.main {
+  @include layout.screen;
+
+  @include breakpoints.wide {
+    max-inline-size: var(--sheet-max-width);
+  }
+}
+
+.action {
+  @include controls.icon-button;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  @include breakpoints.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

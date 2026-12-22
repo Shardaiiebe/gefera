@@ -1,0 +1,22 @@
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.check {
+  @include sheet.check;
+  overflow-wrap: anywhere;
+}
+
+.hint,
+.status {
+  @include layout.status;
+  font-size: var(--font-size-sm);
+}
+
+.hint {
+  margin-block: 0;
+}
+
+.status:empty {
+  position: absolute;
+  margin: 0;
+}

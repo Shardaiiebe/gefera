@@ -1,0 +1,12 @@
+import { Suspense } from 'react';
+import { ScreenStatus } from '@/components/ScreenStatus';
+import { i18n } from '@/i18n/i18n';
+import { PartyScreen } from '@/party/PartyScreen';
+
+export default function PartyPage() {
+  return (
+    <Suspense fallback={<ScreenStatus text={i18n.t('party.loading')} busy />}>
+      <PartyScreen />
+    </Suspense>
+  );
+}

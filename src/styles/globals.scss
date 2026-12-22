@@ -1,0 +1,77 @@
+@use 'tokens';
+@use 'breakpoints';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-block: calc(var(--safe-top) + var(--title-bar-space)) calc(var(--nav-bar-height) + var(--safe-bottom));
+
+  @include breakpoints.wide {
+    scroll-padding-block-end: var(--safe-bottom);
+  }
+}
+
+:root[data-title-bar] {
+  --title-bar-space: var(--title-bar-height);
+  overflow: hidden;
+
+  // The page scrolls between the bars, so its scrollbar doesn't shorten them.
+  body {
+    position: fixed;
+    inset: var(--title-bar-height) 0 calc(var(--nav-bar-height) + var(--safe-bottom));
+    min-height: 0;
+    padding-block-end: 0;
+    overflow-y: auto;
+
+    @include breakpoints.wide {
+      inset-block-end: 0;
+      padding-block-end: var(--safe-bottom);
+    }
+  }
+}
+
+body {
+  min-height: 100dvh;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+:where([data-fonts]) {
+  font-family: var(--font-body);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--safe-top);
+  background: var(--color-surface);
+  z-index: var(--layer-system-bar-protection);
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}

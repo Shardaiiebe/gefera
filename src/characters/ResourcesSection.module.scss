@@ -1,0 +1,38 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use './sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.list {
+  @include list.list;
+  gap: 0;
+}
+
+.status {
+  @include layout.visually-hidden;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.addButton {
+  @include controls.button-secondary;
+}
+
+.limit {
+  @include layout.status;
+  margin: 0;
+}

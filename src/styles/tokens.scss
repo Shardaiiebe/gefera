@@ -1,0 +1,515 @@
+@use 'sass:meta';
+
+$font-system: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-heading-fallback: Georgia, serif;
+$notch: 0.625rem;
+
+@mixin hearth-light {
+  color-scheme: light;
+  --color-surface: #faf7f2;
+  --color-surface-raised: #ffffff;
+  --color-surface-tappable: #f2e8e6;
+  --color-text: #1d1a16;
+  --color-text-muted: #625a50;
+  --color-border: #ddd5c8;
+  --color-input-border: #8a8073;
+  --color-accent: #8b2f1c;
+  --color-on-accent: #ffffff;
+  --color-danger: #b42318;
+  --color-on-danger: #ffffff;
+  --color-backdrop: #1d1a1680;
+}
+
+@mixin hearth-dark {
+  color-scheme: dark;
+  --color-surface: #16130f;
+  --color-surface-raised: #221e19;
+  --color-surface-tappable: #2a221c;
+  --color-text: #ece6dc;
+  --color-text-muted: #a89f92;
+  --color-border: #3a342c;
+  --color-input-border: #857a6c;
+  --color-accent: #e08a6b;
+  --color-on-accent: #1d1a16;
+  --color-danger: #f97066;
+  --color-on-danger: #1d1a16;
+  --color-backdrop: #000000b3;
+}
+
+@mixin woad-light {
+  color-scheme: light;
+  --color-surface: #eef1f6;
+  --color-surface-raised: #ffffff;
+  --color-surface-tappable: #e8ebf2;
+  --color-text: #141a26;
+  --color-text-muted: #4f5a6e;
+  --color-border: #d3dae6;
+  --color-input-border: #7b869a;
+  --color-accent: #2c4a8a;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-on-danger: #ffffff;
+  --color-backdrop: #141a2680;
+}
+
+@mixin woad-dark {
+  color-scheme: dark;
+  --color-surface: #0d121c;
+  --color-surface-raised: #161e2d;
+  --color-surface-tappable: #1b2435;
+  --color-text: #e4e9f2;
+  --color-text-muted: #9aa5b8;
+  --color-border: #283247;
+  --color-input-border: #6f7b92;
+  --color-accent: #93b0ec;
+  --color-on-accent: #0d121c;
+  --color-danger: #f2867c;
+  --color-on-danger: #1d0b09;
+  --color-backdrop: #000000b3;
+}
+
+@mixin lantern-light {
+  color-scheme: light;
+  --color-surface: #eef2f1;
+  --color-surface-raised: #ffffff;
+  --color-surface-tappable: #f2ece3;
+  --color-text: #12201f;
+  --color-text-muted: #4d5f5c;
+  --color-border: #cfdad8;
+  --color-input-border: #748683;
+  --color-accent: #8a4f00;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-on-danger: #ffffff;
+  --color-backdrop: #12201f80;
+}
+
+@mixin lantern-dark {
+  color-scheme: dark;
+  --color-surface: #0c1415;
+  --color-surface-raised: #152022;
+  --color-surface-tappable: #1e2624;
+  --color-text: #e3ebe9;
+  --color-text-muted: #93a4a1;
+  --color-border: #25363a;
+  --color-input-border: #6a7f7c;
+  --color-accent: #f0b04a;
+  --color-on-accent: #1c1203;
+  --color-danger: #f2867c;
+  --color-on-danger: #1d0b09;
+  --color-backdrop: #000000b3;
+}
+
+@mixin moss-light {
+  color-scheme: light;
+  --color-surface: #eff1ea;
+  --color-surface-raised: #fcfdf9;
+  --color-surface-tappable: #e7ece3;
+  --color-text: #1a2118;
+  --color-text-muted: #535e4f;
+  --color-border: #d4dacb;
+  --color-input-border: #7d8777;
+  --color-accent: #3b6435;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-on-danger: #ffffff;
+  --color-backdrop: #1a211880;
+}
+
+@mixin moss-dark {
+  color-scheme: dark;
+  --color-surface: #10140e;
+  --color-surface-raised: #192017;
+  --color-surface-tappable: #1f271c;
+  --color-text: #e5eadf;
+  --color-text-muted: #9ca694;
+  --color-border: #2a3326;
+  --color-input-border: #6f7b68;
+  --color-accent: #a3c98f;
+  --color-on-accent: #10140e;
+  --color-danger: #f2867c;
+  --color-on-danger: #1d0b09;
+  --color-backdrop: #000000b3;
+}
+
+@mixin garnet-light {
+  color-scheme: light;
+  --color-surface: #f4f1f2;
+  --color-surface-raised: #ffffff;
+  --color-surface-tappable: #f2e6ea;
+  --color-text: #1f1418;
+  --color-text-muted: #62535a;
+  --color-border: #e0d6da;
+  --color-input-border: #8b7c83;
+  --color-accent: #8c1d3e;
+  --color-on-accent: #ffffff;
+  --color-danger: #b8400a;
+  --color-on-danger: #ffffff;
+  --color-backdrop: #1f141880;
+}
+
+@mixin garnet-dark {
+  color-scheme: dark;
+  --color-surface: #140d10;
+  --color-surface-raised: #21161b;
+  --color-surface-tappable: #291b21;
+  --color-text: #efe5e9;
+  --color-text-muted: #ab9ca3;
+  --color-border: #3a2a31;
+  --color-input-border: #86737c;
+  --color-accent: #ec8aa6;
+  --color-on-accent: #1f0c13;
+  --color-danger: #fb9a5b;
+  --color-on-danger: #1f0c06;
+  --color-backdrop: #000000b3;
+}
+
+// Damage, healing and HP colours follow the theme only: every palette gets the same set.
+@mixin game-colours-light {
+  --color-damage-acid: #4d7c0f;
+  --color-damage-physical: #78583a;
+  --color-damage-cold: #1d4ed8;
+  --color-damage-fire: #dc2626;
+  --color-damage-force: #0e7490;
+  --color-damage-lightning: #a16207;
+  --color-damage-necrotic: #52525b;
+  --color-damage-poison: #15803d;
+  --color-damage-psychic: #a21caf;
+  --color-damage-radiant: #b45309;
+  --color-damage-thunder: #6d28d9;
+  --color-healing: #0f766e;
+  --color-hp: #b91c1c;
+  --color-temp-hp: #1d4ed8;
+}
+
+@mixin game-colours-dark {
+  --color-damage-acid: #a3e635;
+  --color-damage-physical: #d2b48c;
+  --color-damage-cold: #93c5fd;
+  --color-damage-fire: #f87171;
+  --color-damage-force: #67e8f9;
+  --color-damage-lightning: #fde047;
+  --color-damage-necrotic: #a1a1aa;
+  --color-damage-poison: #4ade80;
+  --color-damage-psychic: #f0abfc;
+  --color-damage-radiant: #fcd34d;
+  --color-damage-thunder: #c4b5fd;
+  --color-healing: #5eead4;
+  --color-hp: #f87171;
+  --color-temp-hp: #93c5fd;
+}
+
+:root {
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-display: 3rem;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --font-mono: ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+  --line-height-base: 1.5;
+  --line-height-tight: 1.2;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --border-width: 1px;
+  --mark-stroke: 2px;
+
+  --touch-target: 2.75rem;
+  --row-min-height: 3.5rem;
+  --opacity-disabled: 0.5;
+  --content-max-width: 40rem;
+  --dialog-max-width: 24rem;
+  --row-name-min-width: 10rem;
+  --item-name-min-width: 8ch;
+  --number-input-width: 5rem;
+  --marker-size: 2rem;
+  --icon-size: 1.5rem;
+  --icon-size-small: 1rem;
+  --badge-size: 2.375rem;
+  --badge-fill-share: 14%;
+  --badge-stroke-share: 45%;
+  --letter-mark-size: 1.125rem;
+  --letter-mark-radius: 0.25rem;
+  --proficiency-mark-size: 1.375rem;
+  --slot-dot-size: 0.875rem;
+  --hp-bar-height: 1rem;
+  --hp-bar-track-share: 8%;
+  --hp-bar-stripe-share: 45%;
+  --count-badge-size: 1.25rem;
+  --initial-size: 2.5rem;
+  --radius-round: 50%;
+  --sheet-max-width: 64rem;
+  --menu-min-width: 14rem;
+  --title-max-lines: 2;
+
+  --title-bar-height: 32px;
+  --title-bar-button-width: 46px;
+  --title-bar-space: 0px;
+  --title-bar-icon-size: 1rem;
+  --title-bar-glyph-size: 0.625rem;
+  --nav-bar-height: 4rem;
+  --nav-rail-width: 5.25rem;
+
+  --error-area-max-height: 50dvh;
+
+  // Layers, bottom to top. Each area takes one and is its own stacking context, so a z-index inside it only orders
+  // its own parts. Areas use no other z-index; inside an area, 0 to 9 only (layers.test.ts). Wrappers that hold
+  // another area (main, the page header) stay plain, so a sticky bar or menu in them reaches its layer.
+  --layer-content: 0; // screen content beside a sticky bar: the sheet's tab panels
+  --layer-sticky: 10; // sticky bars: the sheet tabs
+  --layer-menu: 20; // menus: the character switcher
+  --layer-system-bar-protection: 30; // the strip behind the phone's status bar
+  --layer-frame: 40; // nav bar, title bar, the sheet's undo bar
+  --layer-messages: 50; // error messages
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+// Every look rule has zero specificity, so source order decides. The palette, fonts and buttons attributes work
+// on any element; data-theme only on the root.
+:where(:root),
+:where([data-palette='hearth']) {
+  @include hearth-light;
+  @include game-colours-light;
+}
+
+:where([data-palette='woad']) {
+  @include woad-light;
+  @include game-colours-light;
+}
+
+:where([data-palette='lantern']) {
+  @include lantern-light;
+  @include game-colours-light;
+}
+
+:where([data-palette='moss']) {
+  @include moss-light;
+  @include game-colours-light;
+}
+
+:where([data-palette='garnet']) {
+  @include garnet-light;
+  @include game-colours-light;
+}
+
+:where([data-theme='dark']),
+:where([data-theme='dark'][data-palette='hearth']),
+:where([data-theme='dark'] [data-palette='hearth']) {
+  @include hearth-dark;
+  @include game-colours-dark;
+}
+
+:where([data-theme='dark'][data-palette='woad']),
+:where([data-theme='dark'] [data-palette='woad']) {
+  @include woad-dark;
+  @include game-colours-dark;
+}
+
+:where([data-theme='dark'][data-palette='lantern']),
+:where([data-theme='dark'] [data-palette='lantern']) {
+  @include lantern-dark;
+  @include game-colours-dark;
+}
+
+:where([data-theme='dark'][data-palette='moss']),
+:where([data-theme='dark'] [data-palette='moss']) {
+  @include moss-dark;
+  @include game-colours-dark;
+}
+
+:where([data-theme='dark'][data-palette='garnet']),
+:where([data-theme='dark'] [data-palette='garnet']) {
+  @include garnet-dark;
+  @include game-colours-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme='light'])),
+  :where(:root:not([data-theme='light'])[data-palette='hearth']),
+  :where(:root:not([data-theme='light']) [data-palette='hearth']) {
+    @include hearth-dark;
+    @include game-colours-dark;
+  }
+
+  :where(:root:not([data-theme='light'])[data-palette='woad']),
+  :where(:root:not([data-theme='light']) [data-palette='woad']) {
+    @include woad-dark;
+    @include game-colours-dark;
+  }
+
+  :where(:root:not([data-theme='light'])[data-palette='lantern']),
+  :where(:root:not([data-theme='light']) [data-palette='lantern']) {
+    @include lantern-dark;
+    @include game-colours-dark;
+  }
+
+  :where(:root:not([data-theme='light'])[data-palette='moss']),
+  :where(:root:not([data-theme='light']) [data-palette='moss']) {
+    @include moss-dark;
+    @include game-colours-dark;
+  }
+
+  :where(:root:not([data-theme='light'])[data-palette='garnet']),
+  :where(:root:not([data-theme='light']) [data-palette='garnet']) {
+    @include garnet-dark;
+    @include game-colours-dark;
+  }
+}
+
+:where(:root),
+:where([data-fonts='native']) {
+  --font-heading: #{meta.inspect($font-system)};
+  --font-heading-weight: var(--font-weight-bold);
+  --font-heading-scale: 1;
+  --font-heading-number-scale: 1;
+  --font-body: #{meta.inspect($font-system)};
+}
+
+:where([data-fonts='clear']) {
+  --font-heading: var(--font-atkinson-hyperlegible), #{meta.inspect($font-system)};
+  --font-heading-weight: var(--font-weight-bold);
+  --font-heading-scale: 1;
+  --font-heading-number-scale: 1;
+  --font-body: var(--font-atkinson-hyperlegible), #{meta.inspect($font-system)};
+}
+
+:where([data-fonts='insular']) {
+  --font-heading: var(--font-uncial-antiqua), #{$font-heading-fallback};
+  --font-heading-weight: 400;
+  --font-heading-scale: 0.9;
+  --font-heading-number-scale: 1;
+  --font-body: var(--font-alegreya), #{meta.inspect($font-system)};
+}
+
+:where([data-fonts='bookhand']) {
+  --font-heading: var(--font-alegreya), #{$font-heading-fallback};
+  --font-heading-weight: 700;
+  --font-heading-scale: 1;
+  --font-heading-number-scale: 1.1;
+  --font-body: var(--font-alegreya-sans), #{meta.inspect($font-system)};
+}
+
+:where([data-fonts='fell']) {
+  --font-heading: var(--font-im-fell-english), #{$font-heading-fallback};
+  --font-heading-weight: 400;
+  --font-heading-scale: 1.08;
+  --font-heading-number-scale: 1.25;
+  --font-body: var(--font-eb-garamond), #{meta.inspect($font-system)};
+}
+
+:where([data-fonts='blackletter']) {
+  --font-heading: var(--font-grenze-gotisch), #{$font-heading-fallback};
+  --font-heading-weight: 700;
+  --font-heading-scale: 1.08;
+  --font-heading-number-scale: 1.1;
+  --font-body: var(--font-grenze), #{meta.inspect($font-system)};
+}
+
+// Font sizes and weights are values, never CSS-wide keywords: a keyword here would apply to the property itself.
+:where(:root),
+:where([data-buttons='soft']) {
+  --radius-button: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-card: 0.75rem;
+  --button-text-transform: none;
+  --button-letter-spacing: normal;
+  --button-font-size: 1em;
+  --button-font-weight: 400;
+  --button-clip-path: none;
+  --button-border-width: var(--border-width);
+  --button-secondary-tint: 0%;
+  --button-focus-gap: 0px;
+  --button-focus-ring: 0px;
+  --rule-inset: 0px;
+  --rule-width: 0px;
+  --mark-size: 0.875rem;
+}
+
+:where([data-buttons='pill']) {
+  --radius-button: 999px;
+  --radius-field: 0.75rem;
+  --radius-card: 1rem;
+  --button-text-transform: none;
+  --button-letter-spacing: normal;
+  --button-font-size: 1em;
+  --button-font-weight: 600;
+  --button-clip-path: none;
+  --button-border-width: var(--border-width);
+  --button-secondary-tint: 0%;
+  --button-focus-gap: 0px;
+  --button-focus-ring: 0px;
+  --rule-inset: 0px;
+  --rule-width: 0px;
+  --mark-size: 0.875rem;
+}
+
+:where([data-buttons='seal']) {
+  --radius-button: 2px;
+  --radius-field: 2px;
+  --radius-card: 3px;
+  --button-text-transform: uppercase;
+  --button-letter-spacing: 0.08em;
+  --button-font-size: 0.8rem;
+  --button-font-weight: 700;
+  --button-clip-path: none;
+  --button-border-width: var(--border-width);
+  --button-secondary-tint: 0%;
+  --button-focus-gap: 0px;
+  --button-focus-ring: 0px;
+  --rule-inset: 3px;
+  --rule-width: 1px;
+  --mark-size: 0.75rem;
+}
+
+:where([data-buttons='notched']) {
+  --radius-button: 0;
+  --radius-field: 0;
+  --radius-card: 0;
+  --button-text-transform: none;
+  --button-letter-spacing: normal;
+  --button-font-size: 1em;
+  --button-font-weight: 600;
+  --button-clip-path: polygon(
+    #{$notch} 0,
+    100% 0,
+    100% calc(100% - #{$notch}),
+    calc(100% - #{$notch}) 100%,
+    0 100%,
+    0 #{$notch}
+  );
+  --button-border-width: 0px;
+  --button-secondary-tint: 16%;
+  --button-focus-gap: 2px;
+  --button-focus-ring: 2px;
+  --rule-inset: 0px;
+  --rule-width: 0px;
+  --mark-size: 0.75rem;
+}
+
+@media (forced-colors: active) {
+  :where([data-buttons='notched']) {
+    --button-clip-path: none;
+    --button-border-width: var(--border-width);
+  }
+}
+
+// Derived shades are recomputed wherever a look applies, so they follow that look's base values.
+:root,
+[data-theme],
+[data-palette],
+[data-buttons] {
+  --color-danger-surface: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface-raised));
+  --color-danger-border: color-mix(in srgb, var(--color-danger) 40%, var(--color-surface-raised));
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) var(--button-secondary-tint), var(--color-surface-raised));
+}

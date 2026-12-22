@@ -1,0 +1,77 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+
+.row {
+  @include list.row;
+}
+
+.tappable {
+  @include list.row-tappable;
+}
+
+.line {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+  min-inline-size: 0;
+}
+
+.name {
+  @include list.row-name;
+  @include layout.heading-font;
+  flex-basis: var(--item-name-min-width);
+  min-inline-size: var(--item-name-min-width);
+}
+
+.name,
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit {
+  @include list.row-link;
+  display: flex;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nameText {
+  min-inline-size: 0;
+}
+
+.detail {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.actions {
+  @include list.row-actions;
+  flex-shrink: 0;
+  margin-inline-start: 0;
+}
+
+.action {
+  @include controls.button-secondary;
+}
+
+.refusal {
+  @include controls.field-error;
+  flex-basis: 100%;
+  margin: 0;
+}

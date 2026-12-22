@@ -1,0 +1,14 @@
+@use '../styles/breakpoints';
+
+.content {
+  padding-block-end: var(--nav-bar-height);
+
+  :root[data-title-bar] & {
+    padding-block-end: 0;
+  }
+
+  @include breakpoints.wide {
+    padding-block-end: 0;
+    padding-inline-start: var(--nav-rail-width);
+  }
+}

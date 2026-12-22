@@ -1,0 +1,36 @@
+@use '../characters/sheet';
+
+.section {
+  @include sheet.group;
+  gap: var(--space-3);
+}
+
+.heading {
+  @include sheet.group-legend;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.fixed {
+  margin: 0;
+}
+
+.grips {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gripLegend {
+  @include sheet.group-legend;
+  padding: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

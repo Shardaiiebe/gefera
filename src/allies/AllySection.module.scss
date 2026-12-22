@@ -1,0 +1,16 @@
+@use '../styles/controls';
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.add {
+  @include controls.button-primary;
+}
+
+.library {
+  @include controls.button-secondary;
+}

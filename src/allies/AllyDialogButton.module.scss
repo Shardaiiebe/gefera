@@ -1,0 +1,43 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../characters/sheet';
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.heading {
+  @include sheet.subheading;
+}
+
+.attack {
+  @include sheet.group;
+}
+
+.legend {
+  @include sheet.group-legend;
+}
+
+.remove {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.addButton {
+  @include controls.button-secondary;
+}
+
+.limit {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}

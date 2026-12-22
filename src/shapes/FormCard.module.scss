@@ -1,0 +1,9 @@
+@use '../characters/sheet';
+
+.card {
+  @include sheet.group;
+}
+
+.summary {
+  margin: 0;
+}

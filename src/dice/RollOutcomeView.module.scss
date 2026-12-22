@@ -1,0 +1,70 @@
+@use '../styles/layout';
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.caption {
+  @include layout.status;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.totalLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.totalWord {
+  @include layout.status;
+}
+
+.total {
+  @include layout.heading-numbers;
+  font-size: calc(var(--font-heading-number-scale) * var(--font-size-display));
+  line-height: calc(var(--line-height-tight) / var(--font-heading-number-scale));
+}
+
+.natural20,
+.critical {
+  @include layout.accent-tag;
+}
+
+.natural1 {
+  @include layout.tag;
+  color: var(--color-danger);
+}
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.part {
+  display: inline-block;
+}
+
+.subtotal {
+  display: inline-block;
+  color: var(--color-text);
+}
+
+.dropped {
+  opacity: var(--opacity-disabled);
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}

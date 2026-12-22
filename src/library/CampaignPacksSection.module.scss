@@ -1,0 +1,73 @@
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include layout.section-title;
+  margin: 0;
+}
+
+.intro {
+  @include layout.status;
+  margin: 0;
+}
+
+.list {
+  @include list.list;
+}
+
+.card {
+  @include list.row;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.pack {
+  @include sheet.check;
+  @include layout.heading-font;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  @include layout.tag;
+}
+
+.rules {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.rule {
+  @include sheet.check;
+  overflow-wrap: anywhere;
+}
+
+.linkRow {
+  @include list.row-tappable;
+}
+
+.link {
+  @include list.row-link;
+  @include list.row-name;
+}

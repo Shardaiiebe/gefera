@@ -1,0 +1,43 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+}
+
+.line {
+  @include layout.status;
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+  min-inline-size: 0;
+}
+
+.body:empty {
+  display: none;
+}
+
+.notes {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.close {
+  @include controls.button-primary;
+}

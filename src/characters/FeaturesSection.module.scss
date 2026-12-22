@@ -1,0 +1,116 @@
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use './sheet';
+
+.none {
+  @include layout.status;
+  margin: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  @include sheet.subheading;
+}
+
+.list {
+  @include list.list;
+}
+
+.row {
+  @include sheet.group;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+
+  &[aria-expanded='true'] .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.name {
+  @include layout.heading-font;
+  overflow-wrap: anywhere;
+}
+
+.struck {
+  @include layout.heading-font;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+
+  svg {
+    inline-size: var(--icon-size-small);
+    block-size: var(--icon-size-small);
+  }
+}
+
+.details,
+.choice {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  @include layout.status;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.choiceRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.status {
+  @include layout.tag;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.action {
+  @include controls.button-secondary;
+  align-self: flex-start;
+}

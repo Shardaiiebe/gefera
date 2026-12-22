@@ -1,0 +1,46 @@
+@use '../../styles/controls';
+@use '../../styles/dialog';
+@use '../../styles/layout';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+}
+
+.message {
+  margin: var(--space-3) 0 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.groupTitle {
+  @include layout.heading-font;
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.type {
+  @include controls.button-secondary;
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.cancel {
+  @include controls.button-secondary;
+}

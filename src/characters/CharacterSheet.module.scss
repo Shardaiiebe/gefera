@@ -1,0 +1,113 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+
+$undo-bar-height: calc(var(--touch-target) + 2 * var(--space-2) + 2 * var(--border-width));
+
+.main {
+  @include layout.screen;
+
+  @include breakpoints.wide {
+    max-inline-size: var(--sheet-max-width);
+  }
+}
+
+.edit {
+  @include controls.icon-button;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.done,
+.restore {
+  @include controls.button-primary;
+}
+
+.withUndo {
+  padding-block-end: calc(var(--space-8) + #{$undo-bar-height});
+
+  :is(input, button) {
+    scroll-margin-block-end: calc(var(--space-4) + #{$undo-bar-height});
+  }
+}
+
+.undoBar {
+  position: fixed;
+  left: calc(var(--space-4) + var(--safe-left));
+  right: calc(var(--space-4) + var(--safe-right));
+  inset-block-end: calc(var(--space-4) + var(--safe-bottom) + var(--nav-bar-height));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  inline-size: fit-content;
+  margin-inline-start: auto;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  @include controls.inner-rule(var(--color-surface-raised), var(--color-border));
+  // Below the error messages, so a message always covers the bar and never the other way round.
+  z-index: var(--layer-frame);
+
+  @include breakpoints.wide {
+    left: auto;
+    inset-block-end: calc(var(--space-4) + var(--safe-bottom));
+    max-inline-size: var(--dialog-max-width);
+  }
+}
+
+.undo {
+  @include controls.button-secondary;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hideUndo {
+  @include controls.icon-button;
+  flex-shrink: 0;
+}
+
+.hidden {
+  @include layout.visually-hidden;
+}
+
+.overview,
+.column,
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.overview {
+  @include breakpoints.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.toggle,
+.fileActions {
+  grid-column: 1 / -1;
+}
+
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+}

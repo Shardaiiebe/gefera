@@ -1,0 +1,155 @@
+@use '../styles/breakpoints';
+@use '../styles/controls';
+@use '../styles/layout';
+@use '../styles/list';
+@use '../characters/sheet';
+
+.spells {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  @include breakpoints.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.concentration {
+  @include sheet.group;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+}
+
+.concentrating {
+  flex: 1 1 var(--row-name-min-width);
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.end {
+  @include controls.button-secondary;
+}
+
+.ended,
+.added,
+.showing {
+  @include layout.status;
+  margin: 0;
+
+  // Out of the flow but still in the page, so filling it is announced.
+  &:empty {
+    position: absolute;
+  }
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.addButton {
+  @include controls.button-secondary;
+}
+
+.limit,
+.status {
+  @include layout.status;
+  margin: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  @include sheet.subheading;
+}
+
+.list {
+  @include list.list;
+}
+
+.counts {
+  @include list.list;
+  @include layout.status;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.groupToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mark-stroke) solid var(--color-text);
+    outline-offset: var(--mark-stroke);
+  }
+
+  &[aria-expanded='true'] .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.arrow {
+  display: flex;
+  flex-shrink: 0;
+
+  svg {
+    inline-size: var(--icon-size-small);
+    block-size: var(--icon-size-small);
+  }
+}
+
+.list[hidden] {
+  display: none;
+}
+
+.over {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-danger-border);
+  border-radius: var(--radius-card);
+  background: var(--color-danger-surface);
+  @include controls.inner-rule(var(--color-danger-surface), var(--color-danger-border));
+}
+
+.overTitle {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.overLines {
+  @include list.list;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}

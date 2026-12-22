@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "print",
+  "description": "print character sheet PDFs through the Android print dialog",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "android"
+  ],
+  "permissions": [
+    "print:allow-print-pdf"
+  ]
+}

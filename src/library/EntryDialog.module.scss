@@ -1,0 +1,42 @@
+@use '../styles/controls';
+@use '../styles/dialog';
+@use '../styles/layout';
+
+.dialog {
+  @include dialog.dialog;
+}
+
+.title {
+  @include dialog.title;
+}
+
+.summary,
+.source {
+  @include layout.status;
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.source {
+  font-size: var(--font-size-sm);
+}
+
+.body {
+  margin-block-start: var(--space-4);
+}
+
+.actions {
+  @include dialog.actions;
+}
+
+.close {
+  @include controls.button-primary;
+}
+
+.edit {
+  @include controls.button-secondary;
+}
+
+.delete {
+  @include controls.button-danger;
+}
